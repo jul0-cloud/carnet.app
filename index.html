@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carnet de production — Charente Libre</title>
+<title>Carnet de production â Charente Libre</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--bg:#f6f5f0;--cd:#fff;--tx:#1e2328;--mu:#6a7079;--bd:#e2e0d6;--ac:#2f6f5e;--b1:#b9b6a8;--b2:#2f6f5e;--wa:#d4552f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--cd:#1f2428;--tx:#e8e9ea;--mu:#9aa1a9;--bd:#323940;--ac:#5cb89f;--b1:#4b535b;--b2:#5cb89f;--wa:#ff8a65;color-scheme:dark}}
@@ -51,26 +51,29 @@ dialog::backdrop{background:#0008}
 .m{color:var(--mu)}
 #ts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw}
 </style></head><body>
-<header><h1>Carnet de production · Correspondant local de presse </h1><nav id="nav"></nav><button id=xc>⬇ Export CSV</button><button class=pr id=xl>⬇ Export Excel</button><button id=xj>⬇ Sauvegarde</button><button id=xs>⬇ Version autonome</button><button id=xr>⬆ Restaurer</button><input type=file id=xri accept="application/json,.json" style="display:none"></header>
+<header><h1>Carnet de production Â· Correspondant local de presse </h1><nav id="nav"></nav><button id=xc>â¬ Export CSV</button><button class=pr id=xl>â¬ Export Excel</button><button id=lk>ð</button><button id=xj>â¬ Sauvegarde</button><button id=xs>â¬ Version autonome</button><button id=xr>â¬ Restaurer</button><input type=file id=xri accept="application/json,.json" style="display:none"><span id=cst class=m style="padding:0 6px"></span><button id=so style="display:none" title="Se dÃ©connecter">â DÃ©connexion</button></header>
 <main id="app"></main><div id="ts"></div><dialog id="dlg"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const D={"r":[{"n":1,"t":"st yrieix spectacle de feu , cirque et theatre au menu d 'un we culturel dense","s":null,"f":"2 col","e":"2026-09-02","p":"2026-09-07","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/saint-yrieix-spectacle-de-feu-cirque-et-theatre-au-menu-d-un-week-end-culturel-dense-30517316.php","nt":null,"rl":null},{"n":2,"t":"3 jours durant sy yrieix a reve debout","s":null,"f":"2 col","e":"2026-09-12","p":"2026-09-14","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/trois-jours-durant-saint-yrieix-a-reve-debout-30620410.php","nt":null,"rl":null},{"n":3,"t":"Le Colosse fait étape à Saint-Yrieix","s":"colosse pied argile","f":"2 col","e":"2026-09-19","p":"2026-09-20","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/association/saint-yrieix-le-fondateur-de-colosse-aux-pieds-d-argile-fait-etape-sur-la-route-de-l-elysee-30696772.php","nt":null,"rl":null},{"n":4,"t":"À Saint-Yrieix, les CM2 s’entraînent au noble art du compliment","s":"festival urban","f":"TTCorres CL","e":"2026-09-21","p":"2026-09-23","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/le-principe-est-de-detourner-le-clash-version-rap-quand-les-ecoliers-de-saint-yrieix-transforment-le-hip-hop-en-battle-de-compliments-30721543.php","nt":null,"rl":null},{"n":5,"t":"Des Bénévoles, un plateau TV et une fête pour apprivoiser le numérique","s":"fete multimedia","f":"2 col","e":"2026-09-24","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-des-benevoles-un-plateau-tv-et-une-fete-pour-apprivoiser-le-numerique-30773115.php","nt":null,"rl":null},{"n":6,"t":"st yrieix plonge dans la culture urbaine","s":"festival urban","f":"CL Photoleg","e":"2026-09-27","p":"2026-09-28","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-plongee-dans-la-culture-urbaine-30804792.php","nt":null,"rl":null},{"n":7,"t":"Des places vous attendent à la crèche Les Premiers Pas","s":"creche","f":"2 col","e":"2026-09-29","p":"2026-09-29","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-la-creche-les-premiers-pas-s-agrandit-et-propose-de-nouvelles-places-30834464.php","nt":null,"rl":null},{"n":8,"t":"Balles roses : le Comité de tennis de la Charente rejoue la carte de la solidarité","s":"comite tennis","f":"2 col","e":"2026-09-30","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-des-balles-roses-pour-une-matinee-contre-le-cancer-du-sein-30844855.php","nt":null,"rl":null},{"n":9,"t":"Reg’Arts singuliers : l’art pour changer de regard sur la santé mentale","s":"unafam","f":"2 col","e":"2026-10-02","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":10,"t":"Saint-Yrieix, antenne polynésienne le temps d’une soirée","s":"au fil du conte","f":"2 col","e":"2026-10-03","p":"2026-10-04","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-conte-a-destination-de-la-polynesie-30907077.php","nt":null,"rl":null},{"n":11,"t":"Saint-Yrieix-sur-Charente : une demande de reconnaissance de catastrophe naturelle envisagée","s":"mairie","f":"2 col","e":"2026-10-06","p":"2026-10-08","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-une-demande-de-reconnaissance-de-catastrophe-naturelle-envisagee-30941705.php","nt":null,"rl":null},{"n":12,"t":"Les Balles Roses, 9ᵉ édition : on a bravé le ciel pour la bonne cause","s":"comite tennis","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-aux-balles-roses-ils-ont-brave-le-ciel-pour-la-bonne-cause-31012025.php","nt":null,"rl":null},{"n":13,"t":"Du retrogaming à l’IA, le numérique fait la fête à Saint-Yrieix","s":"cscs al","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-du-retrogaming-a-l-ia-le-numerique-a-fait-la-fete-31015613.php","nt":null,"rl":null},{"n":14,"t":"Conseil municipal : deux motions, dont une sur les blocages de lycées","s":"mairie","f":"2 col","e":"2026-10-14","p":"2026-10-16","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-deux-motions-dont-une-sur-les-blocages-de-lycees-au-menu-du-conseil-du-20-octobre-31068238.php","nt":null,"rl":null},{"n":15,"t":"forum bebe","s":"cscs gond + st yrieix co ecrit avec marina","f":"TTCorres CL","e":null,"p":"2026-10-13","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/societe/parentalite/yoga-bebe-signe-et-conseils-de-professionnels-le-forum-bebe-de-retour-a-saint-yrieix-pour-guider-les-futurs-et-jeunes-parents-30847977.php","nt":null,"rl":null},{"n":16,"t":"De quoi avez-vous besoin ? La question qui guide le centre social","s":"projet social cscs","f":"TTCorres CL","e":"2026-10-30","p":"2026-10-30","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-de-quoi-avez-vous-besoin-la-question-qui-guide-le-centre-social-31302882.php","nt":null,"rl":null},{"n":17,"t":"solidarite senior portrait benevole","s":"ccas","f":"ttCorres CL","e":null,"p":null,"st":"À préparer","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":18,"t":"retoiur forum bebe 17/10","s":"cscs al","f":"2 col","e":"2026-10-18","p":"2026-10-20","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-le-forum-bebe-a-reuni-les-familles-et-les-professionnels-de-la-petite-enfance-31136521.php","nt":null,"rl":null},{"n":19,"t":"retour reg art sism 17/10","s":"unafam","f":"2 col","e":"2026-10-17","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":20,"t":"Le malaise des lycéens s’invite au conseil municipal de Saint-Yrieix","s":"cm","f":"2 col","e":"2026-10-20","p":"2026-10-21","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/politique/conseil-municipal/le-malaise-des-lyceens-s-invite-au-conseil-municipal-de-saint-yrieix-31165735.php","nt":null,"rl":null},{"n":21,"st":"Paru","t":"« Un projet tourné vers la jeunesse » : le city stade de Balzac a été inauguré ce 11 novembre","s":"inauguration city stade","f":"TTCorres CL","e":"2026-11-11","p":"2026-11-11","ph":3,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/jeune-public/un-projet-tourne-vers-la-jeunesse-le-city-stade-de-balzac-a-ete-inaugure-ce-11-novembre-31484483.php","nt":null},{"n":22,"st":"Paru","t":"À Saint-Yrieix, l’atelier de lien remet un don à la Ligue contre le cancer","s":null,"f":"2 col","e":"2026-11-23","p":"2026-11-24","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/a-saint-yrieix-l-atelier-de-lien-remet-un-don-a-la-ligue-contre-le-cancer-31619819.php","nt":null},{"n":23,"st":"Paru","t":"requalification rue de royan","s":null,"f":"TTCorres CL","e":"2026-11-28","p":"2026-11-29","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":24,"st":"Paru","t":"L’atelier du Marquis s’expose à Saint-Yrieix","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-07","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-l-atelier-du-marquis-s-expose-au-centre-socioculturel-31791536.php","nt":null},{"n":25,"st":"Paru","t":"Un tour du monde de Noël avec les Mini Loups","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-08","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":26,"st":"Paru","t":"gondpontouvre face au crue","s":"reunion publique","f":"TTCorres CL","e":"2026-12-10","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/gond-pontouvre/un-temps-de-dialogue-les-gond-pontolviens-face-au-risque-de-crue-31874360.php","nt":null},{"n":27,"st":"Paru","t":"« On les voit cuisiner, c’est intéressant et ça donne des idées pour Noël » : les élèves de L’Amandier régalent à petit prix à La Couronne","s":null,"f":"TTCorres CL","e":"2026-12-11","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/gastronomie/on-les-voit-cuisiner-c-est-interessant-et-ca-donne-des-idees-pour-noel-les-eleves-de-l-amandier-regalent-a-petit-prix-a-la-couronne-31880152.php","nt":null},{"n":28,"st":"Envoyé","t":"les yeux fermé","s":"sensibilisation handicap visuel","f":"2 col","e":"2026-11-12","p":null,"ph":1,"rl":null,"cr":null,"l":null,"nt":null}],"t":{"ph":3,"j":15,"d":1,"f":[{"n":"2 col","b":20,"p":1},{"n":"TTCorres CL","b":27,"p":1},{"n":"CL Photoleg","b":10,"p":0},{"n":"Cl Brevecorres","b":5,"p":0}]},"s":7,"nt":[]};
-const ST=[['À préparer','#8a8f98'],['En rédaction','#c58a1b'],['Prêt à envoyer','#2b7bb9'],['Envoyé','#7a63d6'],['Relance à faire','#d4552f'],['Paru','#2f8f5e'],['Non retenu','#b0587a']];
+const D={"r":[{"n":1,"t":"st yrieix spectacle de feu , cirque et theatre au menu d 'un we culturel dense","s":null,"f":"2 col","e":"2026-09-02","p":"2026-09-07","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/saint-yrieix-spectacle-de-feu-cirque-et-theatre-au-menu-d-un-week-end-culturel-dense-30517316.php","nt":null,"rl":null},{"n":2,"t":"3 jours durant sy yrieix a reve debout","s":null,"f":"2 col","e":"2026-09-12","p":"2026-09-14","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/trois-jours-durant-saint-yrieix-a-reve-debout-30620410.php","nt":null,"rl":null},{"n":3,"t":"Le Colosse fait Ã©tape Ã  Saint-Yrieix","s":"colosse pied argile","f":"2 col","e":"2026-09-19","p":"2026-09-20","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/association/saint-yrieix-le-fondateur-de-colosse-aux-pieds-d-argile-fait-etape-sur-la-route-de-l-elysee-30696772.php","nt":null,"rl":null},{"n":4,"t":"Ã Saint-Yrieix, les CM2 sâentraÃ®nent au noble art du compliment","s":"festival urban","f":"TTCorres CL","e":"2026-09-21","p":"2026-09-23","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/le-principe-est-de-detourner-le-clash-version-rap-quand-les-ecoliers-de-saint-yrieix-transforment-le-hip-hop-en-battle-de-compliments-30721543.php","nt":null,"rl":null},{"n":5,"t":"Des BÃ©nÃ©voles, un plateau TV et une fÃªte pour apprivoiser le numÃ©rique","s":"fete multimedia","f":"2 col","e":"2026-09-24","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-des-benevoles-un-plateau-tv-et-une-fete-pour-apprivoiser-le-numerique-30773115.php","nt":null,"rl":null},{"n":6,"t":"st yrieix plonge dans la culture urbaine","s":"festival urban","f":"CL Photoleg","e":"2026-09-27","p":"2026-09-28","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-plongee-dans-la-culture-urbaine-30804792.php","nt":null,"rl":null},{"n":7,"t":"Des places vous attendent Ã  la crÃ¨che Les Premiers Pas","s":"creche","f":"2 col","e":"2026-09-29","p":"2026-09-29","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-la-creche-les-premiers-pas-s-agrandit-et-propose-de-nouvelles-places-30834464.php","nt":null,"rl":null},{"n":8,"t":"Balles rosesÂ : le ComitÃ© de tennis de la Charente rejoue la carte de la solidaritÃ©","s":"comite tennis","f":"2 col","e":"2026-09-30","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-des-balles-roses-pour-une-matinee-contre-le-cancer-du-sein-30844855.php","nt":null,"rl":null},{"n":9,"t":"RegâArts singuliersÂ : lâart pour changer de regard sur la santÃ© mentale","s":"unafam","f":"2 col","e":"2026-10-02","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":10,"t":"Saint-Yrieix, antenne polynÃ©sienne le temps dâune soirÃ©e","s":"au fil du conte","f":"2 col","e":"2026-10-03","p":"2026-10-04","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-conte-a-destination-de-la-polynesie-30907077.php","nt":null,"rl":null},{"n":11,"t":"Saint-Yrieix-sur-CharenteÂ : une demande de reconnaissance de catastrophe naturelle envisagÃ©e","s":"mairie","f":"2 col","e":"2026-10-06","p":"2026-10-08","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-une-demande-de-reconnaissance-de-catastrophe-naturelle-envisagee-30941705.php","nt":null,"rl":null},{"n":12,"t":"Les Balles Roses, 9áµ Ã©ditionÂ : on a bravÃ© le ciel pour la bonne cause","s":"comite tennis","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-aux-balles-roses-ils-ont-brave-le-ciel-pour-la-bonne-cause-31012025.php","nt":null,"rl":null},{"n":13,"t":"Du retrogaming Ã  lâIA, le numÃ©rique fait la fÃªte Ã  Saint-Yrieix","s":"cscs al","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-du-retrogaming-a-l-ia-le-numerique-a-fait-la-fete-31015613.php","nt":null,"rl":null},{"n":14,"t":"Conseil municipalÂ : deux motions, dont une sur les blocages de lycÃ©es","s":"mairie","f":"2 col","e":"2026-10-14","p":"2026-10-16","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-deux-motions-dont-une-sur-les-blocages-de-lycees-au-menu-du-conseil-du-20-octobre-31068238.php","nt":null,"rl":null},{"n":15,"t":"forum bebe","s":"cscs gond + st yrieix co ecrit avec marina","f":"TTCorres CL","e":null,"p":"2026-10-13","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/societe/parentalite/yoga-bebe-signe-et-conseils-de-professionnels-le-forum-bebe-de-retour-a-saint-yrieix-pour-guider-les-futurs-et-jeunes-parents-30847977.php","nt":null,"rl":null},{"n":16,"t":"De quoi avez-vous besoin ? La question qui guide le centre social","s":"projet social cscs","f":"TTCorres CL","e":"2026-10-30","p":"2026-10-30","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-de-quoi-avez-vous-besoin-la-question-qui-guide-le-centre-social-31302882.php","nt":null,"rl":null},{"n":17,"t":"solidarite senior portrait benevole","s":"ccas","f":"ttCorres CL","e":null,"p":null,"st":"Ã prÃ©parer","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":18,"t":"retoiur forum bebe 17/10","s":"cscs al","f":"2 col","e":"2026-10-18","p":"2026-10-20","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-le-forum-bebe-a-reuni-les-familles-et-les-professionnels-de-la-petite-enfance-31136521.php","nt":null,"rl":null},{"n":19,"t":"retour reg art sism 17/10","s":"unafam","f":"2 col","e":"2026-10-17","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":20,"t":"Le malaise des lycÃ©ens sâinvite au conseil municipal de Saint-Yrieix","s":"cm","f":"2 col","e":"2026-10-20","p":"2026-10-21","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/politique/conseil-municipal/le-malaise-des-lyceens-s-invite-au-conseil-municipal-de-saint-yrieix-31165735.php","nt":null,"rl":null},{"n":21,"st":"Paru","t":"Â« Un projet tournÃ© vers la jeunesse Â» : le city stade de Balzac a Ã©tÃ© inaugurÃ© ce 11 novembre","s":"inauguration city stade","f":"TTCorres CL","e":"2026-11-11","p":"2026-11-11","ph":3,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/jeune-public/un-projet-tourne-vers-la-jeunesse-le-city-stade-de-balzac-a-ete-inaugure-ce-11-novembre-31484483.php","nt":null},{"n":22,"st":"Paru","t":"Ã Saint-Yrieix, lâatelier de lien remet un don Ã  la Ligue contre le cancer","s":null,"f":"2 col","e":"2026-11-23","p":"2026-11-24","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/a-saint-yrieix-l-atelier-de-lien-remet-un-don-a-la-ligue-contre-le-cancer-31619819.php","nt":null},{"n":23,"st":"Paru","t":"requalification rue de royan","s":null,"f":"TTCorres CL","e":"2026-11-28","p":"2026-11-29","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":24,"st":"Paru","t":"Lâatelier du Marquis sâexpose Ã  Saint-Yrieix","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-07","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-l-atelier-du-marquis-s-expose-au-centre-socioculturel-31791536.php","nt":null},{"n":25,"st":"Paru","t":"Un tour du monde de NoÃ«l avec les Mini Loups","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-08","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":26,"st":"Paru","t":"gondpontouvre face au crue","s":"reunion publique","f":"TTCorres CL","e":"2026-12-10","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/gond-pontouvre/un-temps-de-dialogue-les-gond-pontolviens-face-au-risque-de-crue-31874360.php","nt":null},{"n":27,"st":"Paru","t":"Â« On les voit cuisiner, câest intÃ©ressant et Ã§a donne des idÃ©es pour NoÃ«l Â» : les Ã©lÃ¨ves de LâAmandier rÃ©galent Ã  petit prix Ã  La Couronne","s":null,"f":"TTCorres CL","e":"2026-12-11","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/gastronomie/on-les-voit-cuisiner-c-est-interessant-et-ca-donne-des-idees-pour-noel-les-eleves-de-l-amandier-regalent-a-petit-prix-a-la-couronne-31880152.php","nt":null},{"n":28,"st":"EnvoyÃ©","t":"les yeux fermÃ©","s":"sensibilisation handicap visuel","f":"2 col","e":"2026-11-12","p":null,"ph":1,"rl":null,"cr":null,"l":null,"nt":null}],"t":{"ph":3,"j":15,"d":1,"f":[{"n":"2 col","b":20,"p":1},{"n":"TTCorres CL","b":27,"p":1},{"n":"CL Photoleg","b":10,"p":0},{"n":"Cl Brevecorres","b":5,"p":0}]},"s":7,"nt":[]};
+const ST=[['Ã prÃ©parer','#8a8f98'],['En rÃ©daction','#c58a1b'],['PrÃªt Ã  envoyer','#2b7bb9'],['EnvoyÃ©','#7a63d6'],['Relance Ã  faire','#d4552f'],['Paru','#2f8f5e'],['Non retenu','#b0587a']];
 const SC=Object.fromEntries(ST),$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S;try{S=JSON.parse(localStorage.getItem('cpa1'))}catch(e){}
 S=S||JSON.parse(JSON.stringify(D));
-const save=()=>{if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}};
+var MODE='local',svT=null;
+const save=()=>{if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}
+ if(MODE=='cloud'&&window.__uid&&window.firebase){clearTimeout(svT);svT=setTimeout(()=>{const st=$('#cst');if(st)st.textContent='â³ enregistrementâ¦';
+  firebase.firestore().collection('users').doc(window.__uid).set({s:S,up:Date.now()}).then(()=>{const s2=$('#cst');if(s2)s2.textContent='â enregistrÃ©'}).catch(e=>{const s3=$('#cst');if(s3)s3.textContent='â  non enregistrÃ© ('+e.code+')'})},600)}};
 if(!Array.isArray(S.nt))S.nt=[];
 const dt=s=>s?new Date(s+'T12:00:00'):null;
-const fd=s=>s?dt(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'2-digit'}):'–';
-const eur=n=>n==null?'–':n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const fd=s=>s?dt(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'2-digit'}):'â';
+const eur=n=>n==null?'â':n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const fmt=r=>S.t.f.find(x=>x.n.trim().toLowerCase()==(r.f||'').trim().toLowerCase());
 const price=r=>{if(r.st!=='Paru')return null;const f=fmt(r);if(!f)return null;const p=f.p?(+r.ph||0)*S.t.ph:0;return{tot:f.b+p,ph:p}};
 const delay=r=>r.e&&r.p?Math.round((dt(r.p)-dt(r.e))/864e5):null;
 const pay=r=>{if(!r.p||!price(r))return null;const d=dt(r.p);return new Date(d.getFullYear(),d.getMonth()+S.t.d,S.t.j,12)};
-const late=r=>r.st==='Relance à faire'||(r.st==='Envoyé'&&r.e&&(Date.now()-dt(r.e))/864e5>S.s);
+const late=r=>r.st==='Relance Ã  faire'||(r.st==='EnvoyÃ©'&&r.e&&(Date.now()-dt(r.e))/864e5>S.s);
 const mk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const F={q:'',st:'',k:'n',dir:1};
 const TABS=[['tableau','Tableau de bord'],['carnet','Carnet'],['notes','Notes'],['tarifs','Tarifs'],['aide','Aide']];
@@ -85,17 +88,17 @@ function dash(){
   return{k,l:d.toLocaleDateString('fr-FR',{month:'short',year:'2-digit'}),s:R.filter(r=>r.e&&r.e.startsWith(k)).length,p:paru.filter(r=>r.p&&r.p.startsWith(k)).length,v:paru.reduce((a,r)=>{const p=pay(r);return a+(p&&mk(p)==k?price(r).tot:0)},0)}});
  const mx=Math.max(1,...M.map(m=>Math.max(m.s,m.p)));
  const K=(v,l,c='')=>`<div class="k ${c}"><b>${v}</b><span>${l}</span></div>`;
- return `<div class=grid>${K(R.length,'articles suivis')}${K(paru.length,'articles parus')}${K(R.filter(r=>r.st==='Envoyé').length,'envoyés, en attente')}${K(R.filter(late).length,'à relancer','w')}${K(dl.length?(dl.reduce((a,b)=>a+b,0)/dl.length).toFixed(1).replace('.',','):'–','jours en moyenne, envoi → parution')}</div>
- <div class=grid style="margin-top:12px">${K(eur(tot),'rémunération estimée (parus)')}${K(eur(paid),'déjà versé')}${K(eur(tot-paid),'reste à verser')}</div>
- ${unp.length?`<p class=wn>⚠ ${unp.length} article(s) paru(s) non valorisé(s) : format absent des tarifs (${unp.map(r=>'n°'+r.n+(r.f?' « '+esc(r.f)+' »':' sans format')).join(', ')}). <a href="#carnet" onclick="F.q='';F.st='Paru'">Voir</a></p>`:''}
- <h2>Par statut</h2><div class=chips>${ST.map(([s,c])=>`<button class=chip style="--c:${c}" onclick="F.st='${s}';F.q='';location.hash='carnet'">${s} · ${cnt(s)}</button>`).join('')}</div>
- <h2>Activité par mois</h2><div class=card><div class=lg><span><i style="background:var(--b1)"></i>envoyés</span><span><i style="background:var(--b2)"></i>parus</span><span>€ = versements du mois</span></div>
- <div class=chart>${M.map(m=>`<div class=col><div class=bars><i class=a style="height:${m.s/mx*100}%" title="${m.s} envoyé(s)"></i><i class=p style="height:${m.p/mx*100}%" title="${m.p} paru(s)"></i></div>${m.l}<small>${m.s} / ${m.p}</small><small style="color:var(--ac)">${m.v?eur(m.v):'&nbsp;'}</small></div>`).join('')}</div></div>`;
+ return `<div class=grid>${K(R.length,'articles suivis')}${K(paru.length,'articles parus')}${K(R.filter(r=>r.st==='EnvoyÃ©').length,'envoyÃ©s, en attente')}${K(R.filter(late).length,'Ã  relancer','w')}${K(dl.length?(dl.reduce((a,b)=>a+b,0)/dl.length).toFixed(1).replace('.',','):'â','jours en moyenne, envoi â parution')}</div>
+ <div class=grid style="margin-top:12px">${K(eur(tot),'rÃ©munÃ©ration estimÃ©e (parus)')}${K(eur(paid),'dÃ©jÃ  versÃ©')}${K(eur(tot-paid),'reste Ã  verser')}</div>
+ ${unp.length?`<p class=wn>â  ${unp.length} article(s) paru(s) non valorisÃ©(s) : format absent des tarifs (${unp.map(r=>'nÂ°'+r.n+(r.f?' Â« '+esc(r.f)+' Â»':' sans format')).join(', ')}). <a href="#carnet" onclick="F.q='';F.st='Paru'">Voir</a></p>`:''}
+ <h2>Par statut</h2><div class=chips>${ST.map(([s,c])=>`<button class=chip style="--c:${c}" onclick="F.st='${s}';F.q='';location.hash='carnet'">${s} Â· ${cnt(s)}</button>`).join('')}</div>
+ <h2>ActivitÃ© par mois</h2><div class=card><div class=lg><span><i style="background:var(--b1)"></i>envoyÃ©s</span><span><i style="background:var(--b2)"></i>parus</span><span>â¬ = versements du mois</span></div>
+ <div class=chart>${M.map(m=>`<div class=col><div class=bars><i class=a style="height:${m.s/mx*100}%" title="${m.s} envoyÃ©(s)"></i><i class=p style="height:${m.p/mx*100}%" title="${m.p} paru(s)"></i></div>${m.l}<small>${m.s} / ${m.p}</small><small style="color:var(--ac)">${m.v?eur(m.v):'&nbsp;'}</small></div>`).join('')}</div></div>`;
 }
 
 function carnet(){
- $('#app').innerHTML=`<div class=bar><input id=q placeholder="Rechercher un titre, un sujet…" value="${esc(F.q)}" style="flex:1 1 220px"><select id=fs><option value="">Tous les statuts</option>${ST.map(([s])=>`<option ${F.st==s?'selected':''}>${s}</option>`).join('')}</select><button class=pr id=add>+ Nouvel article</button></div>
- <div class=tw><table><thead><tr>${[['n','N°'],['t','Titre'],['f','Format'],['e','Envoi'],['p','Parution'],['st','Statut'],['ph','Photos'],['dl','Délai'],['pr','Rémun.'],['pd','Versement'],['l',''],['x','']].map(([k,l])=>`<th data-k="${k}">${l}${F.k==k?(F.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody id=tb></tbody></table></div><p class=m id=cn></p>`;
+ $('#app').innerHTML=`<div class=bar><input id=q placeholder="Rechercher un titre, un sujetâ¦" value="${esc(F.q)}" style="flex:1 1 220px"><select id=fs><option value="">Tous les statuts</option>${ST.map(([s])=>`<option ${F.st==s?'selected':''}>${s}</option>`).join('')}</select><button class=pr id=add>+ Nouvel article</button></div>
+ <div class=tw><table><thead><tr>${[['n','NÂ°'],['t','Titre'],['f','Format'],['e','Envoi'],['p','Parution'],['st','Statut'],['ph','Photos'],['dl','DÃ©lai'],['pr','RÃ©mun.'],['pd','Versement'],['l',''],['x','']].map(([k,l])=>`<th data-k="${k}">${l}${F.k==k?(F.dir>0?' â²':' â¼'):''}</th>`).join('')}</tr></thead><tbody id=tb></tbody></table></div><p class=m id=cn></p>`;
  $('#q').oninput=e=>{F.q=e.target.value;body()};$('#fs').onchange=e=>{F.st=e.target.value;body()};
  $('#add').onclick=()=>edit(null);
  document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k||k=='l'||k=='x')return;F.dir=F.k==k?-F.dir:1;F.k=k;carnet()});
@@ -107,21 +110,21 @@ function body(){
  const L=rows().filter(r=>(!F.st||r.st==F.st)&&(!q||[r.t,r.s,r.f,r.nt].join(' ').toLowerCase().includes(q)));
  L.sort((a,b)=>{const x=val(a),y=val(b);if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*F.dir});
  $('#tb').innerHTML=L.map(r=>{const p=price(r),pd=pay(r),dl=delay(r),c=SC[r.st];
-  return`<tr data-n="${r.n}"><td>${r.n}</td><td><b>${esc(r.t)}</b><small>${esc(r.s)}</small></td><td>${esc(r.f)||'–'}</td><td>${fd(r.e)}</td><td>${fd(r.p)}</td>
-  <td><span class=st style="--c:${c}"><select data-s="${r.n}">${ST.map(([s])=>`<option ${s==r.st?'selected':''}>${s}</option>`).join('')}</select></span>${late(r)?' <span class=wn>⚠ relancer</span>':''}</td>
-  <td>${r.ph||'–'}</td><td>${dl==null?'–':dl+' j'}</td><td>${p?eur(p.tot):r.st==='Paru'?'<span class=wn title="Format absent des tarifs">⚠ ?</span>':'–'}</td><td>${pd?fd(pd.toISOString().slice(0,10)):'–'}</td>
-  <td>${/^https?:/.test(r.l||'')?`<a href="${esc(r.l)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗</a>`:''}</td><td>${ficheOf(r.n)?'<b style="color:var(--ac)">📝</b>':''}</td></tr>`}).join('')||'<tr><td colspan=12 class=m>Aucun article.</td></tr>';
- $('#cn').textContent=L.length+' article(s) affiché(s)';
+  return`<tr data-n="${r.n}"><td>${r.n}</td><td><b>${esc(r.t)}</b><small>${esc(r.s)}</small></td><td>${esc(r.f)||'â'}</td><td>${fd(r.e)}</td><td>${fd(r.p)}</td>
+  <td><span class=st style="--c:${c}"><select data-s="${r.n}">${ST.map(([s])=>`<option ${s==r.st?'selected':''}>${s}</option>`).join('')}</select></span>${late(r)?' <span class=wn>â  relancer</span>':''}</td>
+  <td>${r.ph||'â'}</td><td>${dl==null?'â':dl+' j'}</td><td>${p?eur(p.tot):r.st==='Paru'?'<span class=wn title="Format absent des tarifs">â  ?</span>':'â'}</td><td>${pd?fd(pd.toISOString().slice(0,10)):'â'}</td>
+  <td>${/^https?:/.test(r.l||'')?`<a href="${esc(r.l)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">â</a>`:''}</td><td>${ficheOf(r.n)?'<b style="color:var(--ac)">ð</b>':''}</td></tr>`}).join('')||'<tr><td colspan=12 class=m>Aucun article.</td></tr>';
+ $('#cn').textContent=L.length+' article(s) affichÃ©(s)';
  document.querySelectorAll('#tb tr[data-n]').forEach(tr=>tr.onclick=()=>edit(+tr.dataset.n));
  document.querySelectorAll('#tb select').forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=e=>{S.r.find(r=>r.n==s.dataset.s).st=s.value;save();body()}});
  document.querySelectorAll('#tb td:last-child').forEach(td=>{if(td.querySelector('b'))td.onclick=e=>{e.stopPropagation();openFicheFor(+td.parentElement.dataset.n)}});
 }
 
-const FLD=[['t','Titre','text','w'],['s','Sujet / rubrique','text'],['f','Format','text'],['e','Date d’envoi','date'],['p','Date de parution','date'],['st','Statut','sel'],['ph','Photos envoyées','number'],['rl','Date de relance','date'],['cr','Crédit photo / légende','text'],['l','Lien vers l’article paru','url','w'],['nt','Notes / retours','area','w']];
+const FLD=[['t','Titre','text','w'],['s','Sujet / rubrique','text'],['f','Format','text'],['e','Date dâenvoi','date'],['p','Date de parution','date'],['st','Statut','sel'],['ph','Photos envoyÃ©es','number'],['rl','Date de relance','date'],['cr','CrÃ©dit photo / lÃ©gende','text'],['l','Lien vers lâarticle paru','url','w'],['nt','Notes / retours','area','w']];
 function edit(n){
- const r=n?S.r.find(x=>x.n==n):{n:Math.max(0,...S.r.map(x=>x.n))+1,st:'À préparer',t:''};
- $('#dlg').innerHTML=`<h3 style="margin-top:0">Article n°${r.n}</h3><div class=f>${FLD.map(([k,l,t,w])=>`<label class="${w||''}">${l}${t=='sel'?`<select id=f_${k}>${ST.map(([s])=>`<option ${s==r[k]?'selected':''}>${s}</option>`).join('')}</select>`:t=='area'?`<textarea id=f_${k} rows=3>${esc(r[k])}</textarea>`:`<input id=f_${k} type=${t} ${k=='f'?'list=fl':''} value="${esc(r[k])}">`}</label>`).join('')}</div><datalist id=fl>${S.t.f.map(f=>`<option>${esc(f.n)}</option>`).join('')}</datalist>
- <div class=ft>${n?'<button id=del style="margin-right:auto">Supprimer</button>':'<span style="flex:1"></span>'}<button id=fiche>📝 Fiche de notes</button><button id=no>Annuler</button><button class=pr id=ok>Enregistrer</button></div>`;
+ const r=n?S.r.find(x=>x.n==n):{n:Math.max(0,...S.r.map(x=>x.n))+1,st:'Ã prÃ©parer',t:''};
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">Article nÂ°${r.n}</h3><div class=f>${FLD.map(([k,l,t,w])=>`<label class="${w||''}">${l}${t=='sel'?`<select id=f_${k}>${ST.map(([s])=>`<option ${s==r[k]?'selected':''}>${s}</option>`).join('')}</select>`:t=='area'?`<textarea id=f_${k} rows=3>${esc(r[k])}</textarea>`:`<input id=f_${k} type=${t} ${k=='f'?'list=fl':''} value="${esc(r[k])}">`}</label>`).join('')}</div><datalist id=fl>${S.t.f.map(f=>`<option>${esc(f.n)}</option>`).join('')}</datalist>
+ <div class=ft>${n?'<button id=del style="margin-right:auto">Supprimer</button>':'<span style="flex:1"></span>'}<button id=fiche>ð Fiche de notes</button><button id=no>Annuler</button><button class=pr id=ok>Enregistrer</button></div>`;
  $('#no').onclick=()=>$('#dlg').close();
  if(n)$('#del').onclick=function(){if(this.dataset.c){S.r=S.r.filter(x=>x.n!=n);S.nt.forEach(x=>{if(x.a==n)x.a=null});save();$('#dlg').close();route()}else{this.dataset.c=1;this.textContent='Confirmer la suppression'}};
  $('#ok').onclick=()=>{FLD.forEach(([k,,t])=>{let v=$('#f_'+k).value.trim();r[k]=t=='number'?(v?+v:null):v||null});if(!r.t)r.t='(sans titre)';if(!n)S.r.push(r);save();$('#dlg').close();route()};
@@ -131,9 +134,9 @@ function edit(n){
 
 let NQ='';
 const artOf=n=>S.r.find(r=>r.n==n);
-const W5=['qui','quoi','ou','quand','pourquoi'],W5L={qui:'QUI ? (noms, fonctions, âges)',quoi:'QUOI ? (faits, chiffres, anecdotes)',ou:'OÙ ? (lieu précis)',quand:'QUAND ? (dates, horaires)',pourquoi:'POURQUOI ? (objectif, enjeu)'};
-const PHQ=['Vue large / ambiance du lieu','Personnages en action','Gros plan sur les détails','Visages (accords droit à l’image notés)','Légendes + noms exacts notés sur place'];
-const VRQ=['Nom exact de l’événement / des personnes','Horaires, dates, adresse','Droits photo (mineurs : accord parental)','Contact mail pour envoyer le lien de l’article'];
+const W5=['qui','quoi','ou','quand','pourquoi'],W5L={qui:'QUI ? (noms, fonctions, Ã¢ges)',quoi:'QUOI ? (faits, chiffres, anecdotes)',ou:'OÃ ? (lieu prÃ©cis)',quand:'QUAND ? (dates, horaires)',pourquoi:'POURQUOI ? (objectif, enjeu)'};
+const PHQ=['Vue large / ambiance du lieu','Personnages en action','Gros plan sur les dÃ©tails','Visages (accords droit Ã  lâimage notÃ©s)','LÃ©gendes + noms exacts notÃ©s sur place'];
+const VRQ=['Nom exact de lâÃ©vÃ©nement / des personnes','Horaires, dates, adresse','Droits photo (mineurs : accord parental)','Contact mail pour envoyer le lien de lâarticle'];
 const ficheOf=a=>S.nt.find(x=>x.tp=='fiche'&&x.a==a)||null;
 const newFiche=a=>({id:Date.now(),d:new Date().toISOString().slice(0,10),a:a||null,tp:'fiche',tl:'',fx:{su:'',w:{qui:'',quoi:'',ou:'',quand:'',pourquoi:''},ck:'',pe:'',ci:'',ph:[0,0,0,0,0],vr:[0,0,0,0],ct:'',an:'',tx:''}});
 function openFicheFor(a){const ex=ficheOf(a),n=ex||newFiche(a);if(!ex)S.nt.push(n);noteForm(n.id)}
@@ -141,36 +144,36 @@ function noteForm(id,preA,preTp){
  const n=id!=null?S.nt.find(x=>x.id==id):{id:Date.now(),d:new Date().toISOString().slice(0,10),a:preA||null,tp:preTp||'libre',tl:'',tx:''};
  if(n.tp=='fiche'&&!n.fx)n.fx=newFiche().fx;
  const FICH=n.tp=='fiche';
- const opts=rows().map(r=>`<option value="${r.n}" ${n.a==r.n?'selected':''}>n°${r.n} · ${esc(r.t)}</option>`).join('');
+ const opts=rows().map(r=>`<option value="${r.n}" ${n.a==r.n?'selected':''}>nÂ°${r.n} Â· ${esc(r.t)}</option>`).join('');
  $('#dlg').innerHTML=`<h3 style="margin-top:0">${id!=null?'Modifier':(FICH?'Nouvelle fiche de prise de notes':'Nouvelle note')}</h3><div class=f>
  <label>Date<input id=n_d type=date value="${n.d}"></label>
- <label>Article lié (facultatif)<select id=n_a><option value="">— Aucun / note libre —</option>${opts}</select></label>
- <label class=w>Titre<input id=n_tl placeholder="${FICH?'Facultatif (par défaut : titre de l’article)':''}" value="${esc(n.tl)}"></label>
- ${FICH?`<label class=w>Rappel du sujet<textarea id=n_su rows=2 placeholder="De quoi s’agit-il ? Idée, message, contexte…">${esc(n.fx.su)}</textarea></label>
+ <label>Article liÃ© (facultatif)<select id=n_a><option value="">â Aucun / note libre â</option>${opts}</select></label>
+ <label class=w>Titre<input id=n_tl placeholder="${FICH?'Facultatif (par dÃ©faut : titre de lâarticle)':''}" value="${esc(n.tl)}"></label>
+ ${FICH?`<label class=w>Rappel du sujet<textarea id=n_su rows=2 placeholder="De quoi sâagit-il ? IdÃ©e, message, contexteâ¦">${esc(n.fx.su)}</textarea></label>
  <div class=w style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${W5.map(k=>`<label>${W5L[k]}<textarea id=n_w_${k} rows=2>${esc(n.fx.w[k])}</textarea></label>`).join('')}</div>
- <label class=w>Chiffres clés à obtenir<textarea id=n_ck rows=2 placeholder="Budgets, prix, quantités, comparaisons…">${esc(n.fx.ck)}</textarea></label>
- <label class=w>Personnes à interviewer<textarea id=n_pe rows=2 placeholder="Noms, rôles, questions à poser…">${esc(n.fx.pe)}</textarea></label>
- <label class=w>Citations à recueillir<textarea id=n_ci rows=2 placeholder="« … » — qui, dans quel contexte">${esc(n.fx.ci)}</textarea></label>
+ <label class=w>Chiffres clÃ©s Ã  obtenir<textarea id=n_ck rows=2 placeholder="Budgets, prix, quantitÃ©s, comparaisonsâ¦">${esc(n.fx.ck)}</textarea></label>
+ <label class=w>Personnes Ã  interviewer<textarea id=n_pe rows=2 placeholder="Noms, rÃ´les, questions Ã  poserâ¦">${esc(n.fx.pe)}</textarea></label>
+ <label class=w>Citations Ã  recueillir<textarea id=n_ci rows=2 placeholder="Â« â¦ Â» â qui, dans quel contexte">${esc(n.fx.ci)}</textarea></label>
  <div class=w style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-  <label>📸 Photos à prendre<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${PHQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_ph_${i} ${n.fx.ph[i]?'checked':''}> ${p}</label>`).join('')}</div></label>
-  <label>⚠️ À vérifier avant de partir<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${VRQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_vr_${i} ${n.fx.vr[i]?'checked':''}> ${p}</label>`).join('')}</div></label></div>
- <label class=w>Angle / structure de l’article<textarea id=n_an rows=2 placeholder="Accroche, contexte, chute…">${esc(n.fx.an)}</textarea></label>
- <label class=w>Contacts<textarea id=n_ct rows=2 placeholder="Noms, téléphones, mails…">${esc(n.fx.ct)}</textarea></label>
+  <label>ð¸ Photos Ã  prendre<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${PHQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_ph_${i} ${n.fx.ph[i]?'checked':''}> ${p}</label>`).join('')}</div></label>
+  <label>â ï¸ Ã vÃ©rifier avant de partir<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${VRQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_vr_${i} ${n.fx.vr[i]?'checked':''}> ${p}</label>`).join('')}</div></label></div>
+ <label class=w>Angle / structure de lâarticle<textarea id=n_an rows=2 placeholder="Accroche, contexte, chuteâ¦">${esc(n.fx.an)}</textarea></label>
+ <label class=w>Contacts<textarea id=n_ct rows=2 placeholder="Noms, tÃ©lÃ©phones, mailsâ¦">${esc(n.fx.ct)}</textarea></label>
  <label class=w>Notes libres<textarea id=n_tx rows=3>${esc(n.fx.tx)}</textarea></label>`
  :`<label class=w>Note<textarea id=n_tx rows=6>${esc(n.tx)}</textarea></label>`}</div>
  <div class=ft>${id!=null?'<button id=ndl style="margin-right:auto">Supprimer</button>':''}<button id=nno>Annuler</button><button class=pr id=nok>Enregistrer</button></div>`;
  $('#nno').onclick=()=>$('#dlg').close();
  if(id!=null)$('#ndl').onclick=function(){if(this.dataset.c){S.nt=S.nt.filter(x=>x.id!=id);save();$('#dlg').close();notes()}else{this.dataset.c=1;this.textContent='Confirmer la suppression'}};
  $('#nok').onclick=()=>{n.d=$('#n_d').value||n.d;n.a=$('#n_a').value?+$('#n_a').value:null;n.tl=$('#n_tl').value.trim();if(FICH){n.fx.su=$('#n_su').value.trim();W5.forEach(k=>n.fx.w[k]=$('#n_w_'+k).value.trim());n.fx.ck=$('#n_ck').value.trim();n.fx.pe=$('#n_pe').value.trim();n.fx.ci=$('#n_ci').value.trim();n.fx.ph=PHQ.map((_,i)=>$('#n_ph_'+i).checked?1:0);n.fx.vr=VRQ.map((_,i)=>$('#n_vr_'+i).checked?1:0);n.fx.an=$('#n_an').value.trim();n.fx.ct=$('#n_ct').value.trim();n.fx.tx=$('#n_tx').value.trim();
-  if(!n.tl)n.tl='Fiche · '+((n.a&&artOf(n.a)?.t)||'note libre');
-  if(!Object.values(n.fx).some(v=>v&&(Array.isArray(v)?v.some(Boolean):typeof v=='object'?Object.values(v).some(Boolean):true))){toast('Fiche vide : rien à enregistrer.');return}}
- else{n.tx=$('#n_tx').value.trim();if(!n.tl&&!n.tx){toast('Note vide : rien à enregistrer.');return}}
+  if(!n.tl)n.tl='Fiche Â· '+((n.a&&artOf(n.a)?.t)||'note libre');
+  if(!Object.values(n.fx).some(v=>v&&(Array.isArray(v)?v.some(Boolean):typeof v=='object'?Object.values(v).some(Boolean):true))){toast('Fiche vide : rien Ã  enregistrer.');return}}
+ else{n.tx=$('#n_tx').value.trim();if(!n.tl&&!n.tx){toast('Note vide : rien Ã  enregistrer.');return}}
  if(!S.nt.some(x=>x.id==n.id))S.nt.push(n);save();$('#dlg').close();notes()};
  $('#dlg').showModal();
 }
-const nText=n=>[n.tl,n.tx,n.d,n.tp,n.a?'n°'+n.a+' '+(artOf(n.a)?.t||''):'',n.fx?n.fx.su:n.fx,n.fx?.ck,n.fx?.pe,n.fx?.ci,n.fx?.ct,n.fx?.an,Object.values(n.fx?.w||{})].flat().join(' ');
+const nText=n=>[n.tl,n.tx,n.d,n.tp,n.a?'nÂ°'+n.a+' '+(artOf(n.a)?.t||''):'',n.fx?n.fx.su:n.fx,n.fx?.ck,n.fx?.pe,n.fx?.ci,n.fx?.ct,n.fx?.an,Object.values(n.fx?.w||{})].flat().join(' ');
 function notes(){
- $('#app').innerHTML=`<div class=bar><input id=nq placeholder="Rechercher dans les notes…" value="${esc(NQ)}" style="flex:1 1 220px"><button id=nfl>+ Note libre</button><button id=ncsv>⬇ Notes CSV</button><button id=nxl>⬇ Notes Excel</button><button class=pr id=nadd>+ Fiche de prise de notes</button></div>
+ $('#app').innerHTML=`<div class=bar><input id=nq placeholder="Rechercher dans les notesâ¦" value="${esc(NQ)}" style="flex:1 1 220px"><button id=nfl>+ Note libre</button><button id=ncsv>â¬ Notes CSV</button><button id=nxl>â¬ Notes Excel</button><button class=pr id=nadd>+ Fiche de prise de notes</button></div>
  <p class=m id=ncount></p><div id=nlist style="display:grid;gap:10px"></div>`;
  $('#nq').oninput=e=>{NQ=e.target.value;renderNotes()};
  $('#nfl').onclick=()=>noteForm(null);
@@ -180,9 +183,9 @@ function notes(){
   const q2=NQ.toLowerCase();
   const L2=[...S.nt].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id-a.id).filter(n=>!q2||nText(n).toLowerCase().includes(q2));
   $('#nlist').innerHTML=L2.map(n=>{const a=n.a?artOf(n.a):null,FICH=n.tp=='fiche';
-   const ch=FICH?`<small class=m>${[n.fx.su&&'sujet',n.fx.ck&&'chiffres',n.fx.pe&&'interviews',n.fx.ci&&'citations',n.fx.an&&'angle'].filter(Boolean).join(' · ')||'fiche vide'}</small>`:'';
-   return`<div class=card><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>${n.tl?esc(n.tl):'(sans titre)'}</b><small class=m>${fd(n.d)}${FICH?' · fiche de notes':' · note libre'}${a?` · <button data-go=${n.a} style="padding:0;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer">n°${a.n} · ${esc(a.t)}</button>`:''}</small>
-   <span style="margin-left:auto;display:flex;gap:6px">${FICH?`<button data-p=${n.id}>🖨 Imprimer / PDF</button>`:''}<button data-e=${n.id}>✎ Modifier</button><button data-x=${n.id}>✕ Supprimer</button></span></div>
+   const ch=FICH?`<small class=m>${[n.fx.su&&'sujet',n.fx.ck&&'chiffres',n.fx.pe&&'interviews',n.fx.ci&&'citations',n.fx.an&&'angle'].filter(Boolean).join(' Â· ')||'fiche vide'}</small>`:'';
+   return`<div class=card><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>${n.tl?esc(n.tl):'(sans titre)'}</b><small class=m>${fd(n.d)}${FICH?' Â· fiche de notes':' Â· note libre'}${a?` Â· <button data-go=${n.a} style="padding:0;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer">nÂ°${a.n} Â· ${esc(a.t)}</button>`:''}</small>
+   <span style="margin-left:auto;display:flex;gap:6px">${FICH?`<button data-p=${n.id}>ð¨ Imprimer / PDF</button>`:''}<button data-e=${n.id}>â Modifier</button><button data-x=${n.id}>â Supprimer</button></span></div>
    ${ch?`<p style="white-space:pre-wrap;margin:6px 0 0">${n.fx.su?esc(n.fx.su)+'\n':''}${ch?ch:''}</p>`:''}
    ${!FICH&&n.tx?`<p style="white-space:pre-wrap;margin:8px 0 0">${esc(n.tx)}</p>`:''}</div>`}).join('')||'<p class=m>Aucune note pour le moment.</p>';
   $('#ncount').textContent=L2.length+' note(s)';
@@ -196,9 +199,9 @@ function notes(){
 
 function tarifs(){
  const t=S.t;
- $('#app').innerHTML=`<div class=card><div class=f><label>Supplément par photo (€)<input id=t_ph type=number value="${t.ph}"></label><label>Jour de versement dans le mois<input id=t_j type=number min=1 max=28 value="${t.j}"></label><label>Mois de décalage (1 = mois suivant, 0 = même mois)<input id=t_d type=number min=0 max=3 value="${t.d}"></label><label>Seuil de relance (jours)<input id=t_s type=number value="${S.s}"></label></div></div>
- <h2>Tarifs par format</h2><div class=tw><table style="min-width:420px"><thead><tr><th>Format</th><th>Tarif de base (€)</th><th>Photos payées en plus</th><th></th></tr></thead><tbody>${t.f.map((f,i)=>`<tr><td><input data-i=${i} data-c=n value="${esc(f.n)}"></td><td><input type=number style="width:90px" data-i=${i} data-c=b value="${f.b}"></td><td><input type=checkbox data-i=${i} data-c=p ${f.p?'checked':''}></td><td><button data-x=${i}>✕</button></td></tr>`).join('')}</tbody></table></div><p><button id=nf>+ Ajouter un format</button></p>
- <p class=m>Seuls les articles au statut « Paru » dont le format figure ici sont valorisés. Les calculs se mettent à jour partout.</p>`;
+ $('#app').innerHTML=`<div class=card><div class=f><label>SupplÃ©ment par photo (â¬)<input id=t_ph type=number value="${t.ph}"></label><label>Jour de versement dans le mois<input id=t_j type=number min=1 max=28 value="${t.j}"></label><label>Mois de dÃ©calage (1 = mois suivant, 0 = mÃªme mois)<input id=t_d type=number min=0 max=3 value="${t.d}"></label><label>Seuil de relance (jours)<input id=t_s type=number value="${S.s}"></label></div></div>
+ <h2>Tarifs par format</h2><div class=tw><table style="min-width:420px"><thead><tr><th>Format</th><th>Tarif de base (â¬)</th><th>Photos payÃ©es en plus</th><th></th></tr></thead><tbody>${t.f.map((f,i)=>`<tr><td><input data-i=${i} data-c=n value="${esc(f.n)}"></td><td><input type=number style="width:90px" data-i=${i} data-c=b value="${f.b}"></td><td><input type=checkbox data-i=${i} data-c=p ${f.p?'checked':''}></td><td><button data-x=${i}>â</button></td></tr>`).join('')}</tbody></table></div><p><button id=nf>+ Ajouter un format</button></p>
+ <p class=m>Seuls les articles au statut Â« Paru Â» dont le format figure ici sont valorisÃ©s. Les calculs se mettent Ã  jour partout.</p>`;
  const up=()=>{t.ph=+$('#t_ph').value;t.j=+$('#t_j').value;t.d=+$('#t_d').value;S.s=+$('#t_s').value;save()};
  ['ph','j','d','s'].forEach(k=>$('#t_'+k).onchange=up);
  document.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const c=i.dataset.c,f=t.f[i.dataset.i];f[c]=c=='n'?i.value:c=='p'?+i.checked:+i.value;save()});
@@ -207,8 +210,11 @@ function tarifs(){
 }
 
 function aide(){
- $('#app').innerHTML=`<div class=card><p><b>Carnet</b> : une ligne par article. Cliquez sur une ligne pour la modifier, sur un en-tête pour trier, ou changez le statut directement dans la liste.</p><p><b>Notes</b> : deux formats. La <b>note libre</b> (texte + titre, reliée ou non à un article) et la <b>fiche de prise de notes</b> structurée (rappel du sujet, 5W : qui / quoi / où / quand / pourquoi, chiffres clés, personnes à interviewer, citations, photos à prendre, points à vérifier avant de partir, angle de l’article, contacts). Ouvrez ou créez la fiche d’un article directement depuis sa ligne dans le Carnet (colonne 📝) ou depuis sa fiche de modification, ou encore via « Notes » en choisissant l’article dans « Article lié ».</p><p><b>Exports des notes</b> : depuis l’onglet Notes, « ⬇ Notes CSV » et « ⬇ Notes Excel » exportent uniquement les notes et fiches (toutes, y compris les cases cochées et les réponses 5W). Chaque fiche peut aussi être <b>imprimée ou enregistrée en PDF</b> (bouton 🖨) sous forme de fiche de terrain mise en page. Les notes figurent aussi dans l’export complet Excel du carnet (feuille « Notes »).</p><p><b>Calculs automatiques</b> : délai envoi → parution, rémunération (tarif du format + supplément photos, seulement pour les articles « Paru »), date de versement, alerte de relance.</p><p><b>Tableau de bord</b> : indicateurs, répartition par statut (cliquable) et activité sur 12 mois.</p><p class=m>Les modifications sont enregistrées dans ce navigateur uniquement, et le stockage dépend de l’emplacement du fichier : une copie ouverte ailleurs (autre dossier, autre aperçu) repart des données d’origine. Pour transférer articles, tarifs et notes vers une autre copie ou un autre appareil, utilisez « ⬇ Sauvegarde » (fichier JSON) puis « ⬆ Restaurer », ou plus simple : « ⬇ Version autonome » génère un fichier HTML qui contient vos données actuelles intégrées, utilisable partout tel quel.</p><button id=rs>Revenir aux données d’origine</button></div>`;
- $('#rs').onclick=function(){if(this.dataset.c){S=JSON.parse(JSON.stringify(D));S.nt=[];save();location.hash='tableau';route()}else{this.dataset.c=1;this.textContent='Cliquer pour confirmer'}};
+ $('#app').innerHTML=`<div class=card><p><b>Carnet</b> : une ligne par article. Cliquez sur une ligne pour la modifier, sur un en-tÃªte pour trier, ou changez le statut directement dans la liste.</p><p><b>Notes</b> : deux formats. La <b>note libre</b> (texte + titre, reliÃ©e ou non Ã  un article) et la <b>fiche de prise de notes</b> structurÃ©e (rappel du sujet, 5W : qui / quoi / oÃ¹ / quand / pourquoi, chiffres clÃ©s, personnes Ã  interviewer, citations, photos Ã  prendre, points Ã  vÃ©rifier avant de partir, angle de lâarticle, contacts). Ouvrez ou crÃ©ez la fiche dâun article directement depuis sa ligne dans le Carnet (colonne ð) ou depuis sa fiche de modification, ou encore via Â« Notes Â» en choisissant lâarticle dans Â« Article liÃ© Â».</p><p><b>Exports des notes</b> : depuis lâonglet Notes, Â« â¬ Notes CSV Â» et Â« â¬ Notes Excel Â» exportent uniquement les notes et fiches (toutes, y compris les cases cochÃ©es et les rÃ©ponses 5W). Chaque fiche peut aussi Ãªtre <b>imprimÃ©e ou enregistrÃ©e en PDF</b> (bouton ð¨) sous forme de fiche de terrain mise en page. Les notes figurent aussi dans lâexport complet Excel du carnet (feuille Â« Notes Â»).</p><p><b>Calculs automatiques</b> : dÃ©lai envoi â parution, rÃ©munÃ©ration (tarif du format + supplÃ©ment photos, seulement pour les articles Â« Paru Â»), date de versement, alerte de relance.</p><p><b>Tableau de bord</b> : indicateurs, rÃ©partition par statut (cliquable) et activitÃ© sur 12 mois.</p><h2>ð SÃ©curitÃ©</h2><div class=card><p><b>Code PIN</b> : verrouille le carnet Ã  l'ouverture de l'appareil (Ã  dÃ©finir sur chaque appareil : PC, tÃ©lÃ©phoneâ¦). Ce code protÃ¨ge l'affichage, mais les donnÃ©es restent enregistrÃ©es dans le navigateur : gardez vos sauvegardes JSON Ã  l'abri.</p><p><button id=apin>${S.pin?'Modifier le code':'DÃ©finir un code'}</button>${S.pin?'<button id=alk>ð Verrouiller maintenant</button>':''}</p></div>
+<h2>â Comptes et synchronisation</h2><div class=card><p>Si l'application est configurÃ©e avec un service cloud (Firebase), un Ã©cran de connexion apparaÃ®t : chaque utilisateur crÃ©e son compte et ses donnÃ©es le suivent sur tous ses appareils (synchronisation automatique, indicateur Â« â enregistrÃ© Â» en haut Ã  droite). Sans configuration cloud, le carnet reste local Ã  l'appareil (stockage du navigateur).</p></div>
+<p class=m>Les modifications sont enregistrÃ©es dans ce navigateur uniquement et le stockage dÃ©pend de lâemplacement du fichier : une copie ouverte ailleurs (autre dossier, autre aperÃ§u) repart des donnÃ©es dâorigine. Pour transfÃ©rer articles, tarifs et notes vers une autre copie ou un autre appareil, utilisez Â« â¬ Sauvegarde Â» (fichier JSON) puis Â« â¬ Restaurer Â», ou plus simple : Â« â¬ Version autonome Â» gÃ©nÃ¨re un fichier HTML qui contient vos donnÃ©es actuelles intÃ©grÃ©es, utilisable partout tel quel.</p><button id=rs>Revenir aux donnÃ©es dâorigine</button></div>`;
+ $('#rs').onclick=function(){if(this.dataset.c){const pin=S.pin;S=JSON.parse(JSON.stringify(D));S.nt=[];S.pin=pin;save();location.hash='tableau';route()}else{this.dataset.c=1;this.textContent='Cliquer pour confirmer'}};
+ $('#apin').onclick=pinDlg;const al=$('#alk');if(al)al.onclick=()=>lockUI();
 }
 
 function route(){
@@ -220,39 +226,67 @@ let tt;
 const toast=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',6000)};
 addEventListener('unhandledrejection',e=>toast('Erreur : '+((e.reason&&e.reason.message)||e.reason)));
 const today=()=>new Date().toISOString().slice(0,10);
+const djb=s=>{let h=5381;for(const c of String(s))h=((h*33)>>>0)+c.charCodeAt(0)>>>0;return String(h>>>0)};
+function lockUI(){
+ if(!S.pin||document.getElementById('lko'))return;
+ const o=document.createElement('div');o.id='lko';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';
+ o.innerHTML=`<div class=card style="max-width:320px;width:100%;text-align:center"><div style="font-size:34px">ð</div><h3 style="margin:6px 0">Carnet verrouillÃ©</h3><p class=m style="margin:0 0 12px">Saisissez votre code PIN pour accÃ©der au carnet.</p><input id=lki type=password inputmode=numeric maxlength=8 autocomplete=off style="width:100%;font-size:22px;letter-spacing:8px;text-align:center;padding:10px"><p class=wn id=lke style="display:none;margin:10px 0 0">Code incorrect.</p></div>`;
+ document.body.appendChild(o);
+ const i=o.querySelector('#lki');i.focus();
+ const chk=()=>{if(djb(i.value)===S.pin){o.remove()}else if(i.value.length>=4){o.querySelector('#lke').style.display='block';setTimeout(()=>{o.querySelector('#lke').style.display='none';i.value='';i.focus()},800)}};
+ i.oninput=chk;i.onkeydown=e=>{if(e.key=='Enter')chk()};
+};
+function pinDlg(){
+ const has=!!S.pin;
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">ð Code PIN</h3>${has?'<p class=m>Un code est dÃ©jÃ  dÃ©fini. Le carnet le demandera Ã  chaque ouverture.</p>':'<p class=m>Le carnet demandera ce code Ã  chaque ouverture sur cet appareil.</p>'}<div class=f>
+ ${has?'<label>Code actuel<input id=p_0 type=password inputmode=numeric maxlength=8></label>':''}
+ <label>Nouveau code (4 Ã  8 chiffres)<input id=p_1 type=password inputmode=numeric maxlength=8></label>
+ <label>Confirmer le nouveau code<input id=p_2 type=password inputmode=numeric maxlength=8></label></div>
+ <div class=ft>${has?'<button id=prm style="margin-right:auto">Retirer le code</button>':''}<button id=no>Annuler</button><button class=pr id=pok>${has?'Modifier':'DÃ©finir'} le code</button></div>`;
+ $('#no').onclick=()=>$('#dlg').close();
+ const cur=()=>has?djb($('#p_0').value):true;
+ if(has)$('#prm').onclick=()=>{if(djb($('#p_0').value)!==S.pin){toast('Code actuel incorrect.');return}S.pin=null;save();$('#dlg').close();route();toast('Code retirÃ©.')};
+ $('#pok').onclick=()=>{const v1=$('#p_1').value,v2=$('#p_2').value;
+  if(has&&djb($('#p_0').value)!==S.pin){toast('Code actuel incorrect.');return}
+  if(!/^\d{4,8}$/.test(v1)){toast('Le code doit contenir 4 Ã  8 chiffres.');return}
+  if(v1!==v2){toast('Les deux codes ne correspondent pas.');return}
+  S.pin=djb(v1);save();$('#dlg').close();toast('Code enregistrÃ©. Le carnet sera verrouillÃ© Ã  la prochaine ouverture.')};
+ $('#dlg').showModal();
+};
+$('#lk').onclick=()=>{if(S.pin)lockUI();else pinDlg()};
 const dlBlob=(name,mime,data)=>{const b=new Blob(data,{type:mime}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 function tableRows(){
  const R=rows(),n=x=>x??'';
- return [['N°','Titre','Sujet / rubrique','Format','Date d’envoi','Date de parution','Statut','Photos envoyées','Crédit photo / légende','Lien','Notes','Date de relance','Délai (jours)','À relancer ?','Rémunération (€)','dont photos (€)','Date de versement'],
+ return [['NÂ°','Titre','Sujet / rubrique','Format','Date dâenvoi','Date de parution','Statut','Photos envoyÃ©es','CrÃ©dit photo / lÃ©gende','Lien','Notes','Date de relance','DÃ©lai (jours)','Ã relancer ?','RÃ©munÃ©ration (â¬)','dont photos (â¬)','Date de versement'],
   ...R.map(r=>{const p=price(r),d=pay(r);return[r.n,r.t,n(r.s),n(r.f),n(r.e),n(r.p),r.st,n(r.ph),n(r.cr),n(r.l),n(r.nt),n(r.rl),n(delay(r)),late(r)?'Oui':'',p?p.tot:'',p?p.ph:'',d?d.toISOString().slice(0,10):'']})];
 }
 function exportCsv(){
  const A=tableRows(),q=csvq;
  const csv='\uFEFF'+A.map(r=>r.map(q).join(';')).join('\r\n');
  dlBlob('carnet-production-'+today()+'.csv','text/csv;charset=utf-8',[csv]);
- toast('Fichier CSV téléchargé — ouvrable directement dans Excel.');
+ toast('Fichier CSV tÃ©lÃ©chargÃ© â ouvrable directement dans Excel.');
 }
 function notesRows(){
  const n=x=>x??'';
- return [['Date','Type','Titre','Article lié (n°)','Article lié (titre)','Sujet','QUI','QUOI','OÙ','QUAND','POURQUOI','Chiffres clés','Personnes à interviewer','Citations','Photos cochées','À vérifier restants','Contacts','Angle / structure','Note libre'],
+ return [['Date','Type','Titre','Article liÃ© (nÂ°)','Article liÃ© (titre)','Sujet','QUI','QUOI','OÃ','QUAND','POURQUOI','Chiffres clÃ©s','Personnes Ã  interviewer','Citations','Photos cochÃ©es','Ã vÃ©rifier restants','Contacts','Angle / structure','Note libre'],
   ...[...S.nt].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id-a.id).map(x=>{const a=x.a?artOf(x.a):null,f=x.fx||{};
   return[x.d,x.tp=='fiche'?'Fiche':'Note libre',n(x.tl),n(x.a),a?a.t:'',n(f.su),n((f.w||{}).qui),n((f.w||{}).quoi),n((f.w||{}).ou),n((f.w||{}).quand),n((f.w||{}).pourquoi),n(f.ck),n(f.pe),n(f.ci),(f.ph||[]).filter(Boolean).length,(f.vr||[]).filter(v=>!v).length,n(f.ct),n(f.an),x.tp=='fiche'?n(f.tx):n(x.tx)]})];
 }
 const csvq=v=>{v=String(v??'');return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function exportNotes(fmt){
- if(!S.nt.length){toast('Aucune note à exporter.');return}
+ if(!S.nt.length){toast('Aucune note Ã  exporter.');return}
  const A=notesRows();
- if(fmt=='csv'){dlBlob('notes-'+today()+'.csv','text/csv;charset=utf-8',['\uFEFF'+A.map(r=>r.map(csvq).join(';')).join('\r\n')]);toast('Notes exportées en CSV ('+(A.length-1)+' note(s)).');return}
- if(!window.XLSX){toast('La bibliothèque Excel n’a pas pu être chargée : utilisez l’export CSV.');return}
+ if(fmt=='csv'){dlBlob('notes-'+today()+'.csv','text/csv;charset=utf-8',['\uFEFF'+A.map(r=>r.map(csvq).join(';')).join('\r\n')]);toast('Notes exportÃ©es en CSV ('+(A.length-1)+' note(s)).');return}
+ if(!window.XLSX){toast('La bibliothÃ¨que Excel nâa pas pu Ãªtre chargÃ©e : utilisez lâexport CSV.');return}
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'Notes');
- try{dlBlob('notes-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Notes exportées en Excel ('+(A.length-1)+' note(s)).')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
+ try{dlBlob('notes-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Notes exportÃ©es en Excel ('+(A.length-1)+' note(s)).')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
 }
 function printFiche(id){
  const x=S.nt.find(v=>v.id==id);if(!x||x.tp!='fiche')return;
  const a=x.a?artOf(x.a):null,f=x.fx||{},w=f.w||{};
  const sec=(t,c)=>`<h2>${t}</h2>${c}`;
- const para=v=>v?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p class=v>—</p>';
- const li=(lbl,ok)=>`<li>${ok?'☑':'☐'} ${lbl}</li>`;
+ const para=v=>v?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p class=v>â</p>';
+ const li=(lbl,ok)=>`<li>${ok?'â':'â'} ${lbl}</li>`;
  const wt=W5.map(k=>`<tr><th style="width:30%">${W5L[k]}</th><td>${(w[k]&&esc(w[k]))||'&nbsp;'}</td></tr>`).join('');
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(x.tl||'Fiche de prise de notes')}</title><style>
   body{font:14px/1.5 system-ui,sans-serif;color:#1f2937;margin:0;padding:24px}
@@ -264,25 +298,25 @@ function printFiche(id){
   .m{color:#6b7280;font-size:12.5px}.v{color:#9ca3af}
   @media print{body{padding:0}}
  </style></head><body><div class=pg>
- <header><h1>FICHE DE PRISE DE NOTES</h1><p class=m>${fd(x.d)}${a?` · Article n°${a.n} : ${esc(a.t)}`:''}${a&&/^https?:/.test(a.l||'')?` · ${esc(a.l)}`:''}</p></header>
- <h2>🎯 Rappel du sujet</h2>${para(f.su)}
- <h2>✅ Les essentiels (5W)</h2><table>${wt}</table>
- <h2>💰 Chiffres clés</h2>${para(f.ck)}
- <h2>🎤 Personnes à interviewer</h2>${para(f.pe)}
- <h2>📌 Citations à recueillir</h2>${para(f.ci)}
- <h2>📸 Photos à prendre</h2><ul>${PHQ.map((p,i)=>li(p,f.ph&&f.ph[i])).join('')}</ul>
- <h2>⚠️ À vérifier avant de partir</h2><ul>${VRQ.map((p,i)=>li(p,f.vr&&f.vr[i])).join('')}</ul>
- <h2>🧩 Angle / structure de l’article</h2>${para(f.an)}
- <h2>📞 Contacts</h2>${para(f.ct)}
- <h2>✍️ Notes libres</h2>${para(x.tp=='fiche'?f.tx:x.tx)}
- </div></body></html>`;
+ <header><h1>FICHE DE PRISE DE NOTES</h1><p class=m>${fd(x.d)}${a?` Â· Article nÂ°${a.n} : ${esc(a.t)}`:''}${a&&/^https?:/.test(a.l||'')?` Â· ${esc(a.l)}`:''}</p></header>
+ <h2>ð¯ Rappel du sujet</h2>${para(f.su)}
+ <h2>â Les essentiels (5W)</h2><table>${wt}</table>
+ <h2>ð° Chiffres clÃ©s</h2>${para(f.ck)}
+ <h2>ð¤ Personnes Ã  interviewer</h2>${para(f.pe)}
+ <h2>ð Citations Ã  recueillir</h2>${para(f.ci)}
+ <h2>ð¸ Photos Ã  prendre</h2><ul>${PHQ.map((p,i)=>li(p,f.ph&&f.ph[i])).join('')}</ul>
+ <h2>â ï¸ Ã vÃ©rifier avant de partir</h2><ul>${VRQ.map((p,i)=>li(p,f.vr&&f.vr[i])).join('')}</ul>
+ <h2>ð§© Angle / structure de lâarticle</h2>${para(f.an)}
+ <h2>ð Contacts</h2>${para(f.ct)}
+ <h2>âï¸ Notes libres</h2>${para(x.tp=='fiche'?f.tx:x.tx)}
+ </div><script>navigator.serviceWorker&&location.protocol!="file:"&&navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>`;
  try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';fr.srcdoc=html;document.body.appendChild(fr);
-  fr.onload=()=>{try{fr.contentWindow.print()}catch(e){toast('Impression impossible : ouvrez le fichier téléchargé et utilisez Ctrl+P.')}setTimeout(()=>fr.remove(),2000)}}
- catch(e){toast('Impression impossible dans cet aperçu : téléchargez le carnet et réessayez dans votre navigateur.')}
+  fr.onload=()=>{try{fr.contentWindow.print()}catch(e){toast('Impression impossible : ouvrez le fichier tÃ©lÃ©chargÃ© et utilisez Ctrl+P.')}setTimeout(()=>fr.remove(),2000)}}
+ catch(e){toast('Impression impossible dans cet aperÃ§u : tÃ©lÃ©chargez le carnet et rÃ©essayez dans votre navigateur.')}
 }
 function fallback(A){
  const t=A.map(r=>r.map(c=>String(c??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
- $('#dlg').innerHTML=`<h3 style="margin-top:0">Copier vers Excel</h3><p class=m>La bibliothèque Excel n’a pas pu être chargée. Utilisez l’export CSV, ou copiez le texte ci-dessous puis collez-le dans Excel (Ctrl+V dans la cellule A1).</p><textarea id=tx rows=10 style="width:100%;white-space:pre">${esc(t)}</textarea><div class=ft><button id=cs class=pr>⬇ Export CSV</button><button id=no>Fermer</button></div>`;
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">Copier vers Excel</h3><p class=m>La bibliothÃ¨que Excel nâa pas pu Ãªtre chargÃ©e. Utilisez lâexport CSV, ou copiez le texte ci-dessous puis collez-le dans Excel (Ctrl+V dans la cellule A1).</p><textarea id=tx rows=10 style="width:100%;white-space:pre">${esc(t)}</textarea><div class=ft><button id=cs class=pr>â¬ Export CSV</button><button id=no>Fermer</button></div>`;
  $('#no').onclick=()=>$('#dlg').close();$('#cs').onclick=()=>{$('#dlg').close();exportCsv()};
  $('#dlg').showModal();$('#tx').select();
 }
@@ -290,25 +324,25 @@ async function exportXlsx(){
  const R=rows(),paru=R.filter(r=>r.st==='Paru'),now=new Date();
  if(!window.XLSX){fallback(tableRows());return}
  const tot=paru.reduce((a,r)=>a+(price(r)?.tot||0),0),paid=paru.reduce((a,r)=>{const d=pay(r);return a+(d&&d<=now?price(r).tot:0)},0),dls=R.map(delay).filter(x=>x!=null);
- const K=[['Indicateur','Valeur'],['Articles suivis',R.length],['Articles parus',paru.length],['Envoyés, en attente',R.filter(r=>r.st==='Envoyé').length],['À relancer',R.filter(late).length],['Délai moyen envoi → parution (jours)',dls.length?+(dls.reduce((a,b)=>a+b,0)/dls.length).toFixed(2):''],['Rémunération estimée (€)',tot],['Déjà versé (€)',paid],['Reste à verser (€)',tot-paid],[],['Statut','Nombre'],...ST.map(([s])=>[s,R.filter(r=>r.st===s).length])];
+ const K=[['Indicateur','Valeur'],['Articles suivis',R.length],['Articles parus',paru.length],['EnvoyÃ©s, en attente',R.filter(r=>r.st==='EnvoyÃ©').length],['Ã relancer',R.filter(late).length],['DÃ©lai moyen envoi â parution (jours)',dls.length?+(dls.reduce((a,b)=>a+b,0)/dls.length).toFixed(2):''],['RÃ©munÃ©ration estimÃ©e (â¬)',tot],['DÃ©jÃ  versÃ© (â¬)',paid],['Reste Ã  verser (â¬)',tot-paid],[],['Statut','Nombre'],...ST.map(([s])=>[s,R.filter(r=>r.st===s).length])];
  const mo={},g=k=>mo[k]||(mo[k]={e:0,p:0,v:0});
  R.forEach(r=>{if(r.e)g(r.e.slice(0,7)).e++});paru.forEach(r=>{if(r.p)g(r.p.slice(0,7)).p++;const d=pay(r);if(d)g(mk(d)).v+=price(r).tot});
- const B=[['Mois','Envoyés','Parus','Versements du mois (€)'],...Object.keys(mo).sort().map(k=>[k,mo[k].e,mo[k].p,mo[k].v])];
- const T=[['Format','Tarif de base (€)','Photos payées en plus (1 = oui)'],...S.t.f.map(f=>[f.n,f.b,f.p]),[],['Supplément par photo (€)',S.t.ph],['Jour de versement',S.t.j],['Décalage (mois)',S.t.d],['Seuil de relance (jours)',S.s]];
+ const B=[['Mois','EnvoyÃ©s','Parus','Versements du mois (â¬)'],...Object.keys(mo).sort().map(k=>[k,mo[k].e,mo[k].p,mo[k].v])];
+ const T=[['Format','Tarif de base (â¬)','Photos payÃ©es en plus (1 = oui)'],...S.t.f.map(f=>[f.n,f.b,f.p]),[],['SupplÃ©ment par photo (â¬)',S.t.ph],['Jour de versement',S.t.j],['DÃ©calage (mois)',S.t.d],['Seuil de relance (jours)',S.s]];
  const wb=XLSX.utils.book_new(),add=(a,name,w)=>{const ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name)};
  const NB=notesRows();
- add(tableRows(),'Carnet de production',[5,60,22,12,13,15,15,10,20,40,30,13,10,10,14,12,15]);add(K,'Synthèse',[38,12]);add(B,'Par mois',[10,10,10,22]);add(NB,'Notes',[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40]);add(T,'Tarifs',[26,16,28]);
- try{dlBlob('carnet-production-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Fichier Excel téléchargé.')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
+ add(tableRows(),'Carnet de production',[5,60,22,12,13,15,15,10,20,40,30,13,10,10,14,12,15]);add(K,'SynthÃ¨se',[38,12]);add(B,'Par mois',[10,10,10,22]);add(NB,'Notes',[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40]);add(T,'Tarifs',[26,16,28]);
+ try{dlBlob('carnet-production-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Fichier Excel tÃ©lÃ©chargÃ©.')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
 }
 $('#xl').onclick=exportXlsx;$('#xc').onclick=exportCsv;
-function exportJson(){dlBlob('carnet-donnees-'+today()+'.json','application/json',[JSON.stringify(S,null,1)]);toast('Sauvegarde complète téléchargée (articles, tarifs, notes).')}
+function exportJson(){dlBlob('carnet-donnees-'+today()+'.json','application/json',[JSON.stringify(S,null,1)]);toast('Sauvegarde complÃ¨te tÃ©lÃ©chargÃ©e (articles, tarifs, notes).')}
 function exportStandalone(){
  const doc='<!doctype html>\n'+document.documentElement.outerHTML;
  const re=/const D=[\s\S]*?;\s*\nconst ST=/;
- if(!re.test(doc)){toast('Génération impossible : données de départ introuvables.');return}
+ if(!re.test(doc)){toast('GÃ©nÃ©ration impossible : donnÃ©es de dÃ©part introuvables.');return}
  const out=doc.replace(re,'const D='+JSON.stringify(S).replace(/<\//g,'<\\/')+';\nconst ST=');
  dlBlob('carnet-production-autonome-'+today()+'.html','text/html',[out]);
- toast('Version autonome téléchargée : ce fichier HTML contient vos données actuelles (articles, tarifs, notes). Ouvrez-le n’importe où, ou hébergez-le pour votre téléphone.');
+ toast('Version autonome tÃ©lÃ©chargÃ©e : ce fichier HTML contient vos donnÃ©es actuelles (articles, tarifs, notes). Ouvrez-le nâimporte oÃ¹, ou hÃ©bergez-le pour votre tÃ©lÃ©phone.');
 }
 $('#xj').onclick=exportJson;
 $('#xs').onclick=exportStandalone;
@@ -321,10 +355,62 @@ $('#xri').onchange=function(){
   if(!d||!Array.isArray(d.r)||!d.t)throw new Error('structure inattendue');
   const old=JSON.parse(JSON.stringify(S));
   S=d;if(!Array.isArray(S.nt))S.nt=[];save();location.hash='tableau';route();
-  toast('Données restaurées : '+S.r.length+' article(s), '+S.t.f.length+' format(s), '+S.nt.length+' note(s). (Sauvegardez avant de restaurer pour pouvoir revenir en arrière.)');
+  toast('DonnÃ©es restaurÃ©es : '+S.r.length+' article(s), '+S.t.f.length+' format(s), '+S.nt.length+' note(s). (Sauvegardez avant de restaurer pour pouvoir revenir en arriÃ¨re.)');
  }catch(e){toast('Fichier invalide : '+((e&&(e.message||e))||e))}};
  rd.onerror=()=>toast('Lecture du fichier impossible.');
  rd.readAsText(f);
 };
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
+const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+function start(){if(window.__started)return;window.__started=true;route();if(S.pin)lockUI()}
+function loginUI(){
+ document.getElementById('app').style.display='none';
+ document.querySelectorAll('header button,header nav,#cst').forEach(x=>x.style.display='none');
+ const o=document.createElement('div');o.id='lgn';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:98;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
+ o.innerHTML=`<div class=card style="max-width:380px;width:100%"><div style="text-align:center;font-size:34px">ð°</div><h3 style="margin:6px 0 2px;text-align:center">Carnet de production</h3><p class=m style="margin:0 0 14px;text-align:center">Connectez-vous : vos donnÃ©es vous suivront sur tous vos appareils.</p>
+ <div class=f><label class=w>Adresse e-mail<input id=le type=email autocomplete=email placeholder="prenom.nom@exemple.fr"></label>
+ <label class=w>Mot de passe (6 caractÃ¨res min.)<input id=lp type=password autocomplete=current-password></label></div>
+ <p id=ler class=wn style="display:none"></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class=pr id=lin style="flex:2">Se connecter</button><button id=lcr style="flex:2">CrÃ©er un compte</button></div>
+ <p class=m style="text-align:center;margin:12px 0 0"><button id=lfp style="border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;padding:0;font-size:13px">Mot de passe oubliÃ© ?</button></p></div>`;
+ document.body.appendChild(o);
+ const err=m=>{const e=o.querySelector('#ler');e.textContent=m;e.style.display='block'};
+ const em=()=>o.querySelector('#le').value.trim(),pw=()=>o.querySelector('#lp').value;
+ o.querySelector('#lin').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractÃ¨res minimum requis.');return}
+  firebase.auth().signInWithEmailAndPassword(em(),pw()).catch(e=>err({'auth/invalid-email':'Adresse e-mail invalide.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/wrong-password':'Mot de passe incorrect.','auth/too-many-requests':'Trop de tentatives. RÃ©essayez plus tard.','auth/network-request-failed':'Connexion internet impossible.'}[e.code]||('Erreur : '+e.code)))};
+ o.querySelector('#lcr').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractÃ¨res minimum requis.');return}
+  firebase.auth().createUserWithEmailAndPassword(em(),pw()).then(()=>{toast('Compte crÃ©Ã©. Vous pourrez importer vos donnÃ©es avec Â« â¬ Restaurer Â» si besoin.')}).catch(e=>err({'auth/email-already-in-use':'Un compte existe dÃ©jÃ  avec cet e-mail.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop faible (6 caractÃ¨res minimum).','auth/network-request-failed':'Connexion internet impossible.'}[e.code]||('Erreur : '+e.code)))};
+ o.querySelector('#lfp').onclick=()=>{if(!em()){err('Saisissez dâabord votre adresse e-mail.');return}
+  firebase.auth().sendPasswordResetEmail(em()).then(()=>err('E-mail de rÃ©initialisation envoyÃ© Ã  '+em()+' â regardez votre boÃ®te (et spams).')).catch(e=>err({'auth/user-not-found':'Aucun compte avec cet e-mail.','auth/invalid-email':'Adresse e-mail invalide.'}[e.code]||('Erreur : '+e.code)))};
+ o.querySelector('#lp').onkeydown=e=>{if(e.key=='Enter')o.querySelector('#lin').click()};
+ o.querySelector('#le').focus();
+}
+$('#so').onclick=()=>{if(MODE=='cloud'&&window.firebase){firebase.auth().signOut().then(()=>location.reload())}};
+async function boot(){
+ let cfg=null;
+ try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
+ if(!cfg||!cfg.apiKey||String(cfg.apiKey).indexOf('A_COMPL')>=0){start();return}
+ try{
+  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+  firebase.initializeApp(cfg);
+  try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}
+  MODE='cloud';
+  firebase.auth().onAuthStateChanged(async u=>{
+   window.__uid=u?u.uid:null;
+   const so=$('#so');if(so)so.style.display=u?'':'none';
+   if(!u){loginUI();return}
+   try{const d=await firebase.firestore().collection('users').doc(u.uid).get();
+    if(d.exists&&d.data().s){S=d.data().s;try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
+    else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}
+   }catch(e){toast('Chargement des donnÃ©es impossible : '+e.code)}
+   const lg=document.getElementById('lgn');if(lg)lg.remove();
+   document.getElementById('app').style.display='';
+   document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});
+   start();
+  });
+ }catch(e){MODE='local';start()}
+}
+boot();
 </script></body></html>
