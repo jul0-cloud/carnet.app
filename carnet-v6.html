@@ -355,7 +355,7 @@ function printFiche(id){
  <h2>🧩 Angle / structure de l’article</h2>${para(f.an)}
  <h2>📞 Contacts</h2>${para(f.ct)}
  <h2>✍️ Notes libres</h2>${para(x.tp=='fiche'?f.tx:x.tx)}
- </div><script>navigator.serviceWorker&&location.protocol!="file:"&&navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>`;
+ </div><script>navigator.serviceWorker&&location.protocol!="file:"&&navigator.serviceWorker.register("sw.js?v=8").catch(function(){})</script></body></html>`;
  try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';fr.srcdoc=html;document.body.appendChild(fr);
   fr.onload=()=>{try{fr.contentWindow.print()}catch(e){toast('Impression impossible : ouvrez le fichier téléchargé et utilisez Ctrl+P.')}setTimeout(()=>fr.remove(),2000)}}
  catch(e){toast('Impression impossible dans cet aperçu : téléchargez le carnet et réessayez dans votre navigateur.')}
