@@ -61,10 +61,10 @@ const SC=Object.fromEntries(ST),$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S;try{S=JSON.parse(localStorage.getItem('cpa1'))}catch(e){}
 S=S||JSON.parse(JSON.stringify(D));
-var MODE='local',svT=null;
+var MODE='local',svT=null,CLOUD=null;
 const save=()=>{if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}
- if(MODE=='cloud'&&window.__uid&&window.firebase){clearTimeout(svT);svT=setTimeout(()=>{const st=$('#cst');if(st)st.textContent='⏳ enregistrement…';
-  firebase.firestore().collection('users').doc(window.__uid).set({s:S,up:Date.now()}).then(()=>{const s2=$('#cst');if(s2)s2.textContent='☁ enregistré'}).catch(e=>{const s3=$('#cst');if(s3)s3.textContent='⚠ non enregistré ('+e.code+')'})},600)}};
+ if(MODE=='cloud'&&window.__uid&&CLOUD){clearTimeout(svT);svT=setTimeout(()=>{const st=$('#cst');if(st)st.textContent='⏳ enregistrement…';
+  CLOUD.save().then(()=>{const s2=$('#cst');if(s2)s2.textContent='☁ enregistré'}).catch(e=>{const s3=$('#cst');if(s3)s3.textContent='⚠ non enregistré ('+(e.status||e.message)+')'})},600)}};
 if(!Array.isArray(S.nt))S.nt=[];
 const dt=s=>s?new Date(s+'T12:00:00'):null;
 const fd=s=>s?dt(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'2-digit'}):'–';
@@ -273,19 +273,57 @@ function notesRows(){
   return[x.d,x.tp=='fiche'?'Fiche':'Note libre',n(x.tl),n(x.a),a?a.t:'',n(f.su),n((f.w||{}).qui),n((f.w||{}).quoi),n((f.w||{}).ou),n((f.w||{}).quand),n((f.w||{}).pourquoi),n(f.ck),n(f.pe),n(f.ci),(f.ph||[]).filter(Boolean).length,(f.vr||[]).filter(v=>!v).length,n(f.ct),n(f.an),x.tp=='fiche'?n(f.tx):n(x.tx)]})];
 }
 const csvq=v=>{v=String(v??'');return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-const XLSX_CDNS=['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'];
-let xlsxC=null;
-function loadXlsx(){
- if(window.XLSX)return Promise.resolve();
- if(xlsxC)return xlsxC;
- xlsxC=(async()=>{for(const u of XLSX_CDNS){try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.timeout=setTimeout(rej,7000);s.onload=()=>{clearTimeout(s.timeout);res()};s.onerror=()=>{clearTimeout(s.timeout);rej()};document.head.appendChild(s)});if(window.XLSX)return}catch(e){}}throw new Error('xlsx indisponible')})();
- return xlsxC;
-}
+const XLSX=(()=>{
+ const enc=s=>new TextEncoder().encode(s);
+ const xesc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[m]));
+ const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+ const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&0xFF]^(c>>>8);return(~c)>>>0};
+ const colName=n=>{let s='';while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=(n-1-r)/26}return s};
+ function zip(files){
+  const chunks=[],central=[];let off=0;
+  for(const f of files){
+   const nm=enc(f.name),crc=crc32(f.data),sz=f.data.length;
+   const h=new Uint8Array(30+nm.length),dv=new DataView(h.buffer);
+   dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(10,0x21,true);dv.setUint32(14,crc,true);dv.setUint32(18,sz,true);dv.setUint32(22,sz,true);dv.setUint16(26,nm.length,true);
+   h.set(nm,30);chunks.push(h,f.data);
+   const c=new Uint8Array(46+nm.length),cv=new DataView(c.buffer);
+   cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(12,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,sz,true);cv.setUint32(24,sz,true);cv.setUint16(28,nm.length,true);cv.setUint32(42,off,true);c.set(nm,46);
+   central.push(c);off+=h.length+sz;
+  }
+  let cs=0;for(const c of central)cs+=c.length;
+  const end=new Uint8Array(22),ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cs,true);ev.setUint32(16,off,true);
+  const out=new Uint8Array(off+cs+22);let p=0;
+  for(const ch of chunks){out.set(ch,p);p+=ch.length}
+  for(const c of central){out.set(c,p);p+=c.length}
+  out.set(end,p);return out;
+ }
+ function aoa_to_sheet(A){return {A:A.map(r=>Array.isArray(r)?r.map(c=>c==null?'':c):[])}}
+ function book_new(){return {sheets:[]}}
+ function book_append_sheet(wb,ws,name){ws.name=String(name||'Feuille').replace(/[\\\/\[\]\:\*\?]/g,'').slice(0,31)||'Feuille';wb.sheets.push(ws)}
+ function write(wb){
+  const files=[{name:'[Content_Types].xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+wb.sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')},
+  {name:'_rels/.rels',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+  {name:'xl/workbook.xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+wb.sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')},
+  {name:'xl/_rels/workbook.xml.rels',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wb.sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>')}];
+  wb.sheets.forEach((s,i)=>{
+   const rows=s.A.map((row,ri)=>'<row r="'+(ri+1)+'">'+row.map((c,ci)=>{const ref=colName(ci+1)+(ri+1);
+    if(c===''||c==null)return '<c r="'+ref+'"/>';
+    if(typeof c==='number'&&isFinite(c))return '<c r="'+ref+'"><v>'+c+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(c)+'</t></is></c>'}).join('')+'</row>').join('');
+   const cols=(s['!cols']||[]).map((c,ci)=>c&&c.wch?'<col min="'+(ci+1)+'" max="'+(ci+1)+'" width="'+c.wch+'" customWidth="1"/>':'').join('');
+   files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+(cols?'<cols>'+cols+'</cols>':'')+'<sheetData>'+rows+'</sheetData></worksheet>')});
+  });
+  return zip(files);
+ }
+ return {utils:{book_new:book_new,aoa_to_sheet:aoa_to_sheet,book_append_sheet:book_append_sheet},write:write};
+})();
+function loadXlsx(){return Promise.resolve()}
 function exportNotes(fmt){
  if(!S.nt.length){toast('Aucune note à exporter.');return}
  const A=notesRows();
  if(fmt=='csv'){dlBlob('notes-'+today()+'.csv','text/csv;charset=utf-8',['\uFEFF'+A.map(r=>r.map(csvq).join(';')).join('\r\n')]);toast('Notes exportées en CSV ('+(A.length-1)+' note(s)).');return}
- if(!window.XLSX){toast('Chargement d’Excel…');loadXlsx().then(()=>exportNotes(fmt)).catch(()=>toast('La bibliothèque Excel n’a pas pu être chargée : utilisez l’export CSV.'));return}
+ if(!XLSX){toast('Chargement d’Excel…');loadXlsx().then(()=>exportNotes(fmt)).catch(()=>toast('La bibliothèque Excel n’a pas pu être chargée : utilisez l’export CSV.'));return}
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'Notes');
  try{dlBlob('notes-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Notes exportées en Excel ('+(A.length-1)+' note(s)).')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
 }
@@ -330,7 +368,7 @@ function fallback(A){
 }
 async function exportXlsx(){
  const R=rows(),paru=R.filter(r=>r.st==='Paru'),now=new Date();
- if(!window.XLSX){toast('Chargement d’Excel…');loadXlsx().then(exportXlsx).catch(()=>fallback(tableRows()));return}
+ if(!XLSX){toast('Chargement d’Excel…');loadXlsx().then(exportXlsx).catch(()=>fallback(tableRows()));return}
  const tot=paru.reduce((a,r)=>a+(price(r)?.tot||0),0),paid=paru.reduce((a,r)=>{const d=pay(r);return a+(d&&d<=now?price(r).tot:0)},0),dls=R.map(delay).filter(x=>x!=null);
  const K=[['Indicateur','Valeur'],['Articles suivis',R.length],['Articles parus',paru.length],['Envoyés, en attente',R.filter(r=>r.st==='Envoyé').length],['À relancer',R.filter(late).length],['Délai moyen envoi → parution (jours)',dls.length?+(dls.reduce((a,b)=>a+b,0)/dls.length).toFixed(2):''],['Rémunération estimée (€)',tot],['Déjà versé (€)',paid],['Reste à verser (€)',tot-paid],[],['Statut','Nombre'],...ST.map(([s])=>[s,R.filter(r=>r.st===s).length])];
  const mo={},g=k=>mo[k]||(mo[k]={e:0,p:0,v:0});
@@ -369,9 +407,37 @@ $('#xri').onchange=function(){
  rd.readAsText(f);
 };
 addEventListener('hashchange',route);
-const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 function start(){if(window.__started)return;window.__started=true;route();if(S.pin)lockUI()}
-function loginUI(){
+const EMAP={'EMAIL_NOT_FOUND':'Aucun compte avec cet e-mail.','INVALID_PASSWORD':'Mot de passe incorrect.','INVALID_EMAIL':'Adresse e-mail invalide.','EMAIL_EXISTS':'Un compte existe déjà avec cet e-mail.','WEAK_PASSWORD':'Mot de passe trop faible (6 caractères minimum).','TOO_MANY_ATTEMPTS_TRY_LATER':'Trop de tentatives. Réessayez plus tard.','OPERATION_NOT_ALLOWED':'Connexion par e-mail non activée dans la console Firebase (Authentication → E-mail/Mot de passe).','NETWORK_ERROR':'Connexion internet impossible.'};
+function makeCloud(cfg){
+ let tk=null;try{tk=JSON.parse(localStorage.getItem('cpauth')||'null')}catch(e){}
+ const ok=()=>tk&&tk.idToken&&Date.now()<(tk.exp||0);
+ const putTk=j=>{tk={uid:j.localId,email:j.email,idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000-60000};localStorage.setItem('cpauth',JSON.stringify(tk))};
+ const api=async(path,body)=>{const r=await fetch('https://identitytoolkit.googleapis.com/v1/'+path+'?key='+cfg.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const c=(j.error&&j.error.message)||('HTTP '+r.status);throw Object.assign(new Error(EMAP[c]||c),{code:c})}
+  return j};
+ async function refresh(){if(!tk)return false;
+  try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+cfg.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grant_type:'refresh_token',refresh_token:tk.refreshToken})});const j=await r.json();if(!j.id_token)throw 0;
+   tk={uid:j.user_id,email:j.email,idToken:j.id_token,refreshToken:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000-60000};localStorage.setItem('cpauth',JSON.stringify(tk));return true}
+  catch(e){tk=null;localStorage.removeItem('cpauth');return false}}
+ const fsUrl=()=>('https://firestore.googleapis.com/v1/projects/'+cfg.projectId+'/databases/(default)/documents/users/'+tk.uid);
+ async function fs(method,body){for(let a=0;a<2;a++){const r=await fetch(fsUrl(),{method:method,headers:{Authorization:'Bearer '+tk.idToken,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+   if(r.status==401&&(await refresh()))continue;
+   if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.status||('HTTP '+r.status)}catch(e){m='HTTP '+r.status}
+    throw Object.assign(new Error(m),{status:r.status,code:m})}
+   return r.status==200?await r.json().catch(()=>null):null}
+  throw new Error('session expirée')}
+ return {
+  signIn:(e,p)=>api('accounts:signInWithPassword',{email:e,password:p,returnSecureToken:true}).then(j=>{putTk(j);return j}),
+  signUp:(e,p)=>api('accounts:signUp',{email:e,password:p,returnSecureToken:true}).then(j=>putTk(j)),
+  reset:e=>api('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:e}),
+  out:()=>{tk=null;localStorage.removeItem('cpauth')},
+  ready:()=>ok(),
+  load:async()=>{const d=await fs('GET');const v=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;return v?JSON.parse(v):null},
+  save:()=>fs('PATCH',{fields:{s:{stringValue:JSON.stringify(S)},up:{integerValue:String(Date.now())}}})
+ };
+}
+function loginUI(cloud){
  document.getElementById('app').style.display='none';
  document.querySelectorAll('header button,header nav,#cst').forEach(x=>x.style.display='none');
  const o=document.createElement('div');o.id='lgn';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:98;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
@@ -384,41 +450,34 @@ function loginUI(){
  document.body.appendChild(o);
  const err=m=>{const e=o.querySelector('#ler');e.textContent=m;e.style.display='block'};
  const em=()=>o.querySelector('#le').value.trim(),pw=()=>o.querySelector('#lp').value;
+ const after=async()=>{o.remove();document.getElementById('app').style.display='';document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});
+  try{const d=await cloud.load();
+   if(d){S=d;if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
+   else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}
+  }catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
+  window.__uid=true;start()};
  o.querySelector('#lin').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
-  firebase.auth().signInWithEmailAndPassword(em(),pw()).catch(e=>err({'auth/invalid-email':'Adresse e-mail invalide.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/wrong-password':'Mot de passe incorrect.','auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.','auth/network-request-failed':'Connexion internet impossible.'}[e.code]||('Erreur : '+e.code)))};
+  cloud.signIn(em(),pw()).then(after).catch(e=>err(e.message))};
  o.querySelector('#lcr').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
-  firebase.auth().createUserWithEmailAndPassword(em(),pw()).then(()=>{toast('Compte créé. Vous pourrez importer vos données avec « ⬆ Restaurer » si besoin.')}).catch(e=>err({'auth/email-already-in-use':'Un compte existe déjà avec cet e-mail.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop faible (6 caractères minimum).','auth/network-request-failed':'Connexion internet impossible.'}[e.code]||('Erreur : '+e.code)))};
+  cloud.signUp(em(),pw()).then(()=>{toast('Compte créé.');return after()}).catch(e=>err(e.message))};
  o.querySelector('#lfp').onclick=()=>{if(!em()){err('Saisissez d’abord votre adresse e-mail.');return}
-  firebase.auth().sendPasswordResetEmail(em()).then(()=>err('E-mail de réinitialisation envoyé à '+em()+' — regardez votre boîte (et spams).')).catch(e=>err({'auth/user-not-found':'Aucun compte avec cet e-mail.','auth/invalid-email':'Adresse e-mail invalide.'}[e.code]||('Erreur : '+e.code)))};
+  cloud.reset(em()).then(()=>err('E-mail de réinitialisation envoyé à '+em()+' — regardez votre boîte (et spams).')).catch(e=>err(e.message))};
  o.querySelector('#lp').onkeydown=e=>{if(e.key=='Enter')o.querySelector('#lin').click()};
  o.querySelector('#le').focus();
 }
-$('#so').onclick=()=>{if(MODE=='cloud'&&window.firebase){firebase.auth().signOut().then(()=>location.reload())}};
+$('#so').onclick=()=>{if(MODE=='cloud'&&CLOUD){CLOUD.out();location.reload()}};
+addEventListener('online',()=>{if(MODE=='cloud'&&window.__uid)save()});
 async function boot(){
  let cfg=null;
  try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
  if(!cfg||!cfg.apiKey||String(cfg.apiKey).indexOf('A_COMPL')>=0){start();return}
- try{
-  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-  await loadJs('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
-  firebase.initializeApp(cfg);
-  try{await firebase.firestore().enablePersistence({synchronizeTabs:true})}catch(e){}
-  MODE='cloud';
-  firebase.auth().onAuthStateChanged(async u=>{
-   window.__uid=u?u.uid:null;
-   const so=$('#so');if(so)so.style.display=u?'':'none';
-   if(!u){loginUI();return}
-   try{const d=await firebase.firestore().collection('users').doc(u.uid).get();
-    if(d.exists&&d.data().s){S=d.data().s;try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
-    else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}
-   }catch(e){toast('Chargement des données impossible : '+e.code)}
-   const lg=document.getElementById('lgn');if(lg)lg.remove();
-   document.getElementById('app').style.display='';
-   document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});
-   start();
-  });
- }catch(e){MODE='local';start()}
+ MODE='cloud';CLOUD=makeCloud(cfg);
+ if(CLOUD.ready()){window.__uid=true;$('#so').style.display='';
+  try{const d=await CLOUD.load();
+   if(d){S=d;if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
+  }catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
+  start();
+ } else loginUI(CLOUD);
 }
 boot();
 </script></body></html>
