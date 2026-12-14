@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet de production — Charente Libre</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f6f5f0;--cd:#fff;--tx:#1e2328;--mu:#6a7079;--bd:#e2e0d6;--ac:#2f6f5e;--b1:#b9b6a8;--b2:#2f6f5e;--wa:#d4552f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--cd:#1f2428;--tx:#e8e9ea;--mu:#9aa1a9;--bd:#323940;--ac:#5cb89f;--b1:#4b535b;--b2:#5cb89f;--wa:#ff8a65;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--cd:#1f2428;--tx:#e8e9ea;--mu:#9aa1a9;--bd:#323940;--ac:#5cb89f;--b1:#4b535b;--b2:#5cb89f;--wa:#ff8a65;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--bd);background:var(--cd)}
+h1{font-size:19px;margin:0;flex:1 1 220px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 13px;border-radius:99px;color:var(--mu);text-decoration:none;font-weight:600;font-size:14px}
+nav a.on{background:var(--ac);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h2{font-size:15px;margin:26px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.k b{display:block;font-size:26px;line-height:1.1}.k span{color:var(--mu);font-size:13px}
+.k.w b{color:var(--wa)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.st{--c:#888;display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c);border:0;cursor:pointer}
+.chip.on{outline:2px solid var(--c)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.chart{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:4px}
+.col{flex:1 0 54px;text-align:center;font-size:12px;color:var(--mu)}
+.bars{height:130px;display:flex;gap:3px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--bd)}
+.bars i{width:16px;border-radius:4px 4px 0 0;min-height:2px}
+.bars .a{background:var(--b1)}.bars .p{background:var(--b2)}
+.col small{display:block;color:var(--tx);font-weight:600}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mu);margin-bottom:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}.pr{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--cd)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{cursor:pointer;white-space:nowrap;color:var(--mu);font-size:12px;text-transform:uppercase;user-select:none}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+td small{display:block;color:var(--mu)}
+.wn{color:var(--wa);font-weight:600}
+.st{padding:3px 6px}.st select{border:0;background:transparent;color:inherit;font-weight:600;padding:0}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);width:min(560px,94vw);padding:20px}
+dialog::backdrop{background:#0008}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%}
+.ft{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.m{color:var(--mu)}
+#ts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90vw}
+</style></head><body>
+<header><h1>Carnet de production · Correspondant local de presse </h1><nav id="nav"></nav><button id=xc>⬇ Export CSV</button><button class=pr id=xl>⬇ Export Excel</button><button id=lk>🔐</button><button id=xj>⬇ Sauvegarde</button><button id=xs>⬇ Version autonome</button><button id=xr>⬆ Restaurer</button><input type=file id=xri accept="application/json,.json" style="display:none"><span id=cst class=m style="padding:0 6px"></span><button id=so style="display:none" title="Se déconnecter">⏏ Déconnexion</button></header>
+<main id="app"></main><div id="ts"></div><dialog id="dlg"></dialog>
+<script>/* XLSX chargé à la demande depuis plusieurs serveurs (voir loadXlsx) */</script>
+<script>
+const D={"r":[{"n":1,"t":"st yrieix spectacle de feu , cirque et theatre au menu d 'un we culturel dense","s":null,"f":"2 col","e":"2026-09-02","p":"2026-09-07","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/saint-yrieix-spectacle-de-feu-cirque-et-theatre-au-menu-d-un-week-end-culturel-dense-30517316.php","nt":null,"rl":null},{"n":2,"t":"3 jours durant sy yrieix a reve debout","s":null,"f":"2 col","e":"2026-09-12","p":"2026-09-14","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/grand-angouleme/trois-jours-durant-saint-yrieix-a-reve-debout-30620410.php","nt":null,"rl":null},{"n":3,"t":"Le Colosse fait étape à Saint-Yrieix","s":"colosse pied argile","f":"2 col","e":"2026-09-19","p":"2026-09-20","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/association/saint-yrieix-le-fondateur-de-colosse-aux-pieds-d-argile-fait-etape-sur-la-route-de-l-elysee-30696772.php","nt":null,"rl":null},{"n":4,"t":"À Saint-Yrieix, les CM2 s’entraînent au noble art du compliment","s":"festival urban","f":"TTCorres CL","e":"2026-09-21","p":"2026-09-23","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/le-principe-est-de-detourner-le-clash-version-rap-quand-les-ecoliers-de-saint-yrieix-transforment-le-hip-hop-en-battle-de-compliments-30721543.php","nt":null,"rl":null},{"n":5,"t":"Des Bénévoles, un plateau TV et une fête pour apprivoiser le numérique","s":"fete multimedia","f":"2 col","e":"2026-09-24","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-des-benevoles-un-plateau-tv-et-une-fete-pour-apprivoiser-le-numerique-30773115.php","nt":null,"rl":null},{"n":6,"t":"st yrieix plonge dans la culture urbaine","s":"festival urban","f":"CL Photoleg","e":"2026-09-27","p":"2026-09-28","st":"Paru","ph":2,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-plongee-dans-la-culture-urbaine-30804792.php","nt":null,"rl":null},{"n":7,"t":"Des places vous attendent à la crèche Les Premiers Pas","s":"creche","f":"2 col","e":"2026-09-29","p":"2026-09-29","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-la-creche-les-premiers-pas-s-agrandit-et-propose-de-nouvelles-places-30834464.php","nt":null,"rl":null},{"n":8,"t":"Balles roses : le Comité de tennis de la Charente rejoue la carte de la solidarité","s":"comite tennis","f":"2 col","e":"2026-09-30","p":"2026-10-06","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-des-balles-roses-pour-une-matinee-contre-le-cancer-du-sein-30844855.php","nt":null,"rl":null},{"n":9,"t":"Reg’Arts singuliers : l’art pour changer de regard sur la santé mentale","s":"unafam","f":"2 col","e":"2026-10-02","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":10,"t":"Saint-Yrieix, antenne polynésienne le temps d’une soirée","s":"au fil du conte","f":"2 col","e":"2026-10-03","p":"2026-10-04","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-conte-a-destination-de-la-polynesie-30907077.php","nt":null,"rl":null},{"n":11,"t":"Saint-Yrieix-sur-Charente : une demande de reconnaissance de catastrophe naturelle envisagée","s":"mairie","f":"2 col","e":"2026-10-06","p":"2026-10-08","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-une-demande-de-reconnaissance-de-catastrophe-naturelle-envisagee-30941705.php","nt":null,"rl":null},{"n":12,"t":"Les Balles Roses, 9ᵉ édition : on a bravé le ciel pour la bonne cause","s":"comite tennis","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-aux-balles-roses-ils-ont-brave-le-ciel-pour-la-bonne-cause-31012025.php","nt":null,"rl":null},{"n":13,"t":"Du retrogaming à l’IA, le numérique fait la fête à Saint-Yrieix","s":"cscs al","f":"2 col","e":"2026-10-10","p":"2026-10-14","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-du-retrogaming-a-l-ia-le-numerique-a-fait-la-fete-31015613.php","nt":null,"rl":null},{"n":14,"t":"Conseil municipal : deux motions, dont une sur les blocages de lycées","s":"mairie","f":"2 col","e":"2026-10-14","p":"2026-10-16","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-deux-motions-dont-une-sur-les-blocages-de-lycees-au-menu-du-conseil-du-20-octobre-31068238.php","nt":null,"rl":null},{"n":15,"t":"forum bebe","s":"cscs gond + st yrieix co ecrit avec marina","f":"TTCorres CL","e":null,"p":"2026-10-13","st":"Paru","ph":1,"cr":null,"l":"https://www.charentelibre.fr/societe/parentalite/yoga-bebe-signe-et-conseils-de-professionnels-le-forum-bebe-de-retour-a-saint-yrieix-pour-guider-les-futurs-et-jeunes-parents-30847977.php","nt":null,"rl":null},{"n":16,"t":"De quoi avez-vous besoin ? La question qui guide le centre social","s":"projet social cscs","f":"TTCorres CL","e":"2026-10-30","p":"2026-10-30","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-de-quoi-avez-vous-besoin-la-question-qui-guide-le-centre-social-31302882.php","nt":null,"rl":null},{"n":17,"t":"solidarite senior portrait benevole","s":"ccas","f":"ttCorres CL","e":null,"p":null,"st":"À préparer","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":18,"t":"retoiur forum bebe 17/10","s":"cscs al","f":"2 col","e":"2026-10-18","p":"2026-10-20","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-le-forum-bebe-a-reuni-les-familles-et-les-professionnels-de-la-petite-enfance-31136521.php","nt":null,"rl":null},{"n":19,"t":"retour reg art sism 17/10","s":"unafam","f":"2 col","e":"2026-10-17","p":null,"st":"Non retenu","ph":null,"cr":null,"l":null,"nt":null,"rl":null},{"n":20,"t":"Le malaise des lycéens s’invite au conseil municipal de Saint-Yrieix","s":"cm","f":"2 col","e":"2026-10-20","p":"2026-10-21","st":"Paru","ph":null,"cr":null,"l":"https://www.charentelibre.fr/politique/conseil-municipal/le-malaise-des-lyceens-s-invite-au-conseil-municipal-de-saint-yrieix-31165735.php","nt":null,"rl":null},{"n":21,"st":"Paru","t":"« Un projet tourné vers la jeunesse » : le city stade de Balzac a été inauguré ce 11 novembre","s":"inauguration city stade","f":"TTCorres CL","e":"2026-11-11","p":"2026-11-11","ph":3,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/culture-et-loisirs/jeune-public/un-projet-tourne-vers-la-jeunesse-le-city-stade-de-balzac-a-ete-inaugure-ce-11-novembre-31484483.php","nt":null},{"n":22,"st":"Paru","t":"À Saint-Yrieix, l’atelier de lien remet un don à la Ligue contre le cancer","s":null,"f":"2 col","e":"2026-11-23","p":"2026-11-24","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/a-saint-yrieix-l-atelier-de-lien-remet-un-don-a-la-ligue-contre-le-cancer-31619819.php","nt":null},{"n":23,"st":"Paru","t":"requalification rue de royan","s":null,"f":"TTCorres CL","e":"2026-11-28","p":"2026-11-29","ph":null,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":24,"st":"Paru","t":"L’atelier du Marquis s’expose à Saint-Yrieix","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-07","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-l-atelier-du-marquis-s-expose-au-centre-socioculturel-31791536.php","nt":null},{"n":25,"st":"Paru","t":"Un tour du monde de Noël avec les Mini Loups","s":null,"f":"2 col","e":"2026-12-04","p":"2026-12-08","ph":1,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/saint-yrieix-sur-charente/saint-yrieix-sur-charente-un-tour-du-monde-de-noel-avec-les-mini-loups-31791373.php","nt":null},{"n":26,"st":"Paru","t":"gondpontouvre face au crue","s":"reunion publique","f":"TTCorres CL","e":"2026-12-10","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/charente/gond-pontouvre/un-temps-de-dialogue-les-gond-pontolviens-face-au-risque-de-crue-31874360.php","nt":null},{"n":27,"st":"Paru","t":"« On les voit cuisiner, c’est intéressant et ça donne des idées pour Noël » : les élèves de L’Amandier régalent à petit prix à La Couronne","s":null,"f":"TTCorres CL","e":"2026-12-11","p":"2026-12-11","ph":2,"rl":null,"cr":null,"l":"https://www.charentelibre.fr/gastronomie/on-les-voit-cuisiner-c-est-interessant-et-ca-donne-des-idees-pour-noel-les-eleves-de-l-amandier-regalent-a-petit-prix-a-la-couronne-31880152.php","nt":null},{"n":28,"st":"Envoyé","t":"les yeux fermé","s":"sensibilisation handicap visuel","f":"2 col","e":"2026-11-12","p":null,"ph":1,"rl":null,"cr":null,"l":null,"nt":null}],"t":{"ph":3,"j":15,"d":1,"f":[{"n":"2 col","b":20,"p":1},{"n":"TTCorres CL","b":27,"p":1},{"n":"CL Photoleg","b":10,"p":0},{"n":"Cl Brevecorres","b":5,"p":0}]},"s":7,"nt":[]};
+const ST=[['À préparer','#8a8f98'],['En rédaction','#c58a1b'],['Prêt à envoyer','#2b7bb9'],['Envoyé','#7a63d6'],['Relance à faire','#d4552f'],['Paru','#2f8f5e'],['Non retenu','#b0587a']];
+const SC=Object.fromEntries(ST),$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem('cpa1'))}catch(e){}
+S=S||JSON.parse(JSON.stringify(D));
+var MODE='local',svT=null,CLOUD=null;
+const save=()=>{if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}
+ if(MODE=='cloud'&&window.__uid&&CLOUD){clearTimeout(svT);svT=setTimeout(()=>{const st=$('#cst');if(st)st.textContent='⏳ enregistrement…';
+  CLOUD.save().then(()=>{const s2=$('#cst');if(s2)s2.textContent='☁ enregistré'}).catch(e=>{const s3=$('#cst');if(s3)s3.textContent='⚠ non enregistré ('+(e.status||e.message)+')'})},600)}};
+if(!Array.isArray(S.nt))S.nt=[];
+const dt=s=>s?new Date(s+'T12:00:00'):null;
+const fd=s=>s?dt(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'2-digit'}):'–';
+const eur=n=>n==null?'–':n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const fmt=r=>S.t.f.find(x=>x.n.trim().toLowerCase()==(r.f||'').trim().toLowerCase());
+const price=r=>{if(r.st!=='Paru')return null;const f=fmt(r);if(!f)return null;const p=f.p?(+r.ph||0)*S.t.ph:0;return{tot:f.b+p,ph:p}};
+const delay=r=>r.e&&r.p?Math.round((dt(r.p)-dt(r.e))/864e5):null;
+const pay=r=>{if(!r.p||!price(r))return null;const d=dt(r.p);return new Date(d.getFullYear(),d.getMonth()+S.t.d,S.t.j,12)};
+const late=r=>r.st==='Relance à faire'||(r.st==='Envoyé'&&r.e&&(Date.now()-dt(r.e))/864e5>S.s);
+const mk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const F={q:'',st:'',k:'n',dir:1};
+const TABS=[['tableau','Tableau de bord'],['carnet','Carnet'],['notes','Notes'],['tarifs','Tarifs'],['aide','Aide']];
+const rows=()=>S.r.filter(r=>r.t);
+
+function dash(){
+ const R=rows(),paru=R.filter(r=>r.st==='Paru'),dl=R.map(delay).filter(x=>x!=null),now=new Date();
+ const tot=paru.reduce((a,r)=>a+(price(r)?.tot||0),0),paid=paru.reduce((a,r)=>{const p=pay(r);return a+(p&&p<=now?price(r).tot:0)},0);
+ const cnt=s=>R.filter(r=>r.st===s).length,unp=paru.filter(r=>!price(r));
+ const ds=R.flatMap(r=>[r.e,r.p]).filter(Boolean).sort(),m0=dt(ds[0]||new Date().toISOString().slice(0,10));
+ const M=[...Array(12)].map((_,i)=>{const d=new Date(m0.getFullYear(),m0.getMonth()+i,1),k=mk(d);
+  return{k,l:d.toLocaleDateString('fr-FR',{month:'short',year:'2-digit'}),s:R.filter(r=>r.e&&r.e.startsWith(k)).length,p:paru.filter(r=>r.p&&r.p.startsWith(k)).length,v:paru.reduce((a,r)=>{const p=pay(r);return a+(p&&mk(p)==k?price(r).tot:0)},0)}});
+ const mx=Math.max(1,...M.map(m=>Math.max(m.s,m.p)));
+ const K=(v,l,c='')=>`<div class="k ${c}"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class=grid>${K(R.length,'articles suivis')}${K(paru.length,'articles parus')}${K(R.filter(r=>r.st==='Envoyé').length,'envoyés, en attente')}${K(R.filter(late).length,'à relancer','w')}${K(dl.length?(dl.reduce((a,b)=>a+b,0)/dl.length).toFixed(1).replace('.',','):'–','jours en moyenne, envoi → parution')}</div>
+ <div class=grid style="margin-top:12px">${K(eur(tot),'rémunération estimée (parus)')}${K(eur(paid),'déjà versé')}${K(eur(tot-paid),'reste à verser')}</div>
+ ${unp.length?`<p class=wn>⚠ ${unp.length} article(s) paru(s) non valorisé(s) : format absent des tarifs (${unp.map(r=>'n°'+r.n+(r.f?' « '+esc(r.f)+' »':' sans format')).join(', ')}). <a href="#carnet" onclick="F.q='';F.st='Paru'">Voir</a></p>`:''}
+ <h2>Par statut</h2><div class=chips>${ST.map(([s,c])=>`<button class=chip style="--c:${c}" onclick="F.st='${s}';F.q='';location.hash='carnet'">${s} · ${cnt(s)}</button>`).join('')}</div>
+ <h2>Activité par mois</h2><div class=card><div class=lg><span><i style="background:var(--b1)"></i>envoyés</span><span><i style="background:var(--b2)"></i>parus</span><span>€ = versements du mois</span></div>
+ <div class=chart>${M.map(m=>`<div class=col><div class=bars><i class=a style="height:${m.s/mx*100}%" title="${m.s} envoyé(s)"></i><i class=p style="height:${m.p/mx*100}%" title="${m.p} paru(s)"></i></div>${m.l}<small>${m.s} / ${m.p}</small><small style="color:var(--ac)">${m.v?eur(m.v):'&nbsp;'}</small></div>`).join('')}</div></div>`;
+}
+
+function carnet(){
+ $('#app').innerHTML=`<div class=bar><input id=q placeholder="Rechercher un titre, un sujet…" value="${esc(F.q)}" style="flex:1 1 220px"><select id=fs><option value="">Tous les statuts</option>${ST.map(([s])=>`<option ${F.st==s?'selected':''}>${s}</option>`).join('')}</select><button class=pr id=add>+ Nouvel article</button></div>
+ <div class=tw><table><thead><tr>${[['n','N°'],['t','Titre'],['f','Format'],['e','Envoi'],['p','Parution'],['st','Statut'],['ph','Photos'],['dl','Délai'],['pr','Rémun.'],['pd','Versement'],['l',''],['x','']].map(([k,l])=>`<th data-k="${k}">${l}${F.k==k?(F.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody id=tb></tbody></table></div><p class=m id=cn></p>`;
+ $('#q').oninput=e=>{F.q=e.target.value;body()};$('#fs').onchange=e=>{F.st=e.target.value;body()};
+ $('#add').onclick=()=>edit(null);
+ document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k||k=='l'||k=='x')return;F.dir=F.k==k?-F.dir:1;F.k=k;carnet()});
+ body();
+}
+function body(){
+ const val=r=>({dl:delay(r),pr:price(r)?.tot,pd:pay(r)?+pay(r):null}[F.k]??r[F.k]);
+ const q=F.q.toLowerCase();
+ const L=rows().filter(r=>(!F.st||r.st==F.st)&&(!q||[r.t,r.s,r.f,r.nt].join(' ').toLowerCase().includes(q)));
+ L.sort((a,b)=>{const x=val(a),y=val(b);if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*F.dir});
+ $('#tb').innerHTML=L.map(r=>{const p=price(r),pd=pay(r),dl=delay(r),c=SC[r.st];
+  return`<tr data-n="${r.n}"><td>${r.n}</td><td><b>${esc(r.t)}</b><small>${esc(r.s)}</small></td><td>${esc(r.f)||'–'}</td><td>${fd(r.e)}</td><td>${fd(r.p)}</td>
+  <td><span class=st style="--c:${c}"><select data-s="${r.n}">${ST.map(([s])=>`<option ${s==r.st?'selected':''}>${s}</option>`).join('')}</select></span>${late(r)?' <span class=wn>⚠ relancer</span>':''}</td>
+  <td>${r.ph||'–'}</td><td>${dl==null?'–':dl+' j'}</td><td>${p?eur(p.tot):r.st==='Paru'?'<span class=wn title="Format absent des tarifs">⚠ ?</span>':'–'}</td><td>${pd?fd(pd.toISOString().slice(0,10)):'–'}</td>
+  <td>${/^https?:/.test(r.l||'')?`<a href="${esc(r.l)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗</a>`:''}</td><td>${ficheOf(r.n)?'<b style="color:var(--ac)">📝</b>':''}</td></tr>`}).join('')||'<tr><td colspan=12 class=m>Aucun article.</td></tr>';
+ $('#cn').textContent=L.length+' article(s) affiché(s)';
+ document.querySelectorAll('#tb tr[data-n]').forEach(tr=>tr.onclick=()=>edit(+tr.dataset.n));
+ document.querySelectorAll('#tb select').forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=e=>{S.r.find(r=>r.n==s.dataset.s).st=s.value;save();body()}});
+ document.querySelectorAll('#tb td:last-child').forEach(td=>{if(td.querySelector('b'))td.onclick=e=>{e.stopPropagation();openFicheFor(+td.parentElement.dataset.n)}});
+}
+
+const FLD=[['t','Titre','text','w'],['s','Sujet / rubrique','text'],['f','Format','text'],['e','Date d’envoi','date'],['p','Date de parution','date'],['st','Statut','sel'],['ph','Photos envoyées','number'],['rl','Date de relance','date'],['cr','Crédit photo / légende','text'],['l','Lien vers l’article paru','url','w'],['nt','Notes / retours','area','w']];
+function edit(n){
+ const r=n?S.r.find(x=>x.n==n):{n:Math.max(0,...S.r.map(x=>x.n))+1,st:'À préparer',t:''};
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">Article n°${r.n}</h3><div class=f>${FLD.map(([k,l,t,w])=>`<label class="${w||''}">${l}${t=='sel'?`<select id=f_${k}>${ST.map(([s])=>`<option ${s==r[k]?'selected':''}>${s}</option>`).join('')}</select>`:t=='area'?`<textarea id=f_${k} rows=3>${esc(r[k])}</textarea>`:`<input id=f_${k} type=${t} ${k=='f'?'list=fl':''} value="${esc(r[k])}">`}</label>`).join('')}</div><datalist id=fl>${S.t.f.map(f=>`<option>${esc(f.n)}</option>`).join('')}</datalist>
+ <div class=ft>${n?'<button id=del style="margin-right:auto">Supprimer</button>':'<span style="flex:1"></span>'}<button id=fiche>📝 Fiche de notes</button><button id=no>Annuler</button><button class=pr id=ok>Enregistrer</button></div>`;
+ $('#no').onclick=()=>$('#dlg').close();
+ if(n)$('#del').onclick=function(){if(this.dataset.c){S.r=S.r.filter(x=>x.n!=n);S.nt.forEach(x=>{if(x.a==n)x.a=null});save();$('#dlg').close();route()}else{this.dataset.c=1;this.textContent='Confirmer la suppression'}};
+ $('#ok').onclick=()=>{FLD.forEach(([k,,t])=>{let v=$('#f_'+k).value.trim();r[k]=t=='number'?(v?+v:null):v||null});if(!r.t)r.t='(sans titre)';if(!n)S.r.push(r);save();$('#dlg').close();route()};
+ $('#fiche').onclick=()=>{$('#ok').click();openFicheFor(r.n)};
+ $('#dlg').showModal();
+}
+
+let NQ='';
+const artOf=n=>S.r.find(r=>r.n==n);
+const W5=['qui','quoi','ou','quand','pourquoi'],W5L={qui:'QUI ? (noms, fonctions, âges)',quoi:'QUOI ? (faits, chiffres, anecdotes)',ou:'OÙ ? (lieu précis)',quand:'QUAND ? (dates, horaires)',pourquoi:'POURQUOI ? (objectif, enjeu)'};
+const PHQ=['Vue large / ambiance du lieu','Personnages en action','Gros plan sur les détails','Visages (accords droit à l’image notés)','Légendes + noms exacts notés sur place'];
+const VRQ=['Nom exact de l’événement / des personnes','Horaires, dates, adresse','Droits photo (mineurs : accord parental)','Contact mail pour envoyer le lien de l’article'];
+const ficheOf=a=>S.nt.find(x=>x.tp=='fiche'&&x.a==a)||null;
+const newFiche=a=>({id:Date.now(),d:new Date().toISOString().slice(0,10),a:a||null,tp:'fiche',tl:'',fx:{su:'',w:{qui:'',quoi:'',ou:'',quand:'',pourquoi:''},ck:'',pe:'',ci:'',ph:[0,0,0,0,0],vr:[0,0,0,0],ct:'',an:'',tx:''}});
+function openFicheFor(a){const ex=ficheOf(a),n=ex||newFiche(a);if(!ex)S.nt.push(n);noteForm(n.id)}
+function noteForm(id,preA,preTp){
+ const n=id!=null?S.nt.find(x=>x.id==id):{id:Date.now(),d:new Date().toISOString().slice(0,10),a:preA||null,tp:preTp||'libre',tl:'',tx:''};
+ if(n.tp=='fiche'&&!n.fx)n.fx=newFiche().fx;
+ const FICH=n.tp=='fiche';
+ const opts=rows().map(r=>`<option value="${r.n}" ${n.a==r.n?'selected':''}>n°${r.n} · ${esc(r.t)}</option>`).join('');
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">${id!=null?'Modifier':(FICH?'Nouvelle fiche de prise de notes':'Nouvelle note')}</h3><div class=f>
+ <label>Date<input id=n_d type=date value="${n.d}"></label>
+ <label>Article lié (facultatif)<select id=n_a><option value="">— Aucun / note libre —</option>${opts}</select></label>
+ <label class=w>Titre<input id=n_tl placeholder="${FICH?'Facultatif (par défaut : titre de l’article)':''}" value="${esc(n.tl)}"></label>
+ ${FICH?`<label class=w>Rappel du sujet<textarea id=n_su rows=2 placeholder="De quoi s’agit-il ? Idée, message, contexte…">${esc(n.fx.su)}</textarea></label>
+ <div class=w style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${W5.map(k=>`<label>${W5L[k]}<textarea id=n_w_${k} rows=2>${esc(n.fx.w[k])}</textarea></label>`).join('')}</div>
+ <label class=w>Chiffres clés à obtenir<textarea id=n_ck rows=2 placeholder="Budgets, prix, quantités, comparaisons…">${esc(n.fx.ck)}</textarea></label>
+ <label class=w>Personnes à interviewer<textarea id=n_pe rows=2 placeholder="Noms, rôles, questions à poser…">${esc(n.fx.pe)}</textarea></label>
+ <label class=w>Citations à recueillir<textarea id=n_ci rows=2 placeholder="« … » — qui, dans quel contexte">${esc(n.fx.ci)}</textarea></label>
+ <div class=w style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <label>📸 Photos à prendre<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${PHQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_ph_${i} ${n.fx.ph[i]?'checked':''}> ${p}</label>`).join('')}</div></label>
+  <label>⚠️ À vérifier avant de partir<div style="display:flex;flex-direction:column;gap:5px;margin-top:3px">${VRQ.map((p,i)=>`<label style="display:flex;gap:7px;align-items:center;font-weight:400;color:var(--tx);font-size:13px"><input type=checkbox id=n_vr_${i} ${n.fx.vr[i]?'checked':''}> ${p}</label>`).join('')}</div></label></div>
+ <label class=w>Angle / structure de l’article<textarea id=n_an rows=2 placeholder="Accroche, contexte, chute…">${esc(n.fx.an)}</textarea></label>
+ <label class=w>Contacts<textarea id=n_ct rows=2 placeholder="Noms, téléphones, mails…">${esc(n.fx.ct)}</textarea></label>
+ <label class=w>Notes libres<textarea id=n_tx rows=3>${esc(n.fx.tx)}</textarea></label>`
+ :`<label class=w>Note<textarea id=n_tx rows=6>${esc(n.tx)}</textarea></label>`}</div>
+ <div class=ft>${id!=null?'<button id=ndl style="margin-right:auto">Supprimer</button>':''}<button id=nno>Annuler</button><button class=pr id=nok>Enregistrer</button></div>`;
+ $('#nno').onclick=()=>$('#dlg').close();
+ if(id!=null)$('#ndl').onclick=function(){if(this.dataset.c){S.nt=S.nt.filter(x=>x.id!=id);save();$('#dlg').close();notes()}else{this.dataset.c=1;this.textContent='Confirmer la suppression'}};
+ $('#nok').onclick=()=>{n.d=$('#n_d').value||n.d;n.a=$('#n_a').value?+$('#n_a').value:null;n.tl=$('#n_tl').value.trim();if(FICH){n.fx.su=$('#n_su').value.trim();W5.forEach(k=>n.fx.w[k]=$('#n_w_'+k).value.trim());n.fx.ck=$('#n_ck').value.trim();n.fx.pe=$('#n_pe').value.trim();n.fx.ci=$('#n_ci').value.trim();n.fx.ph=PHQ.map((_,i)=>$('#n_ph_'+i).checked?1:0);n.fx.vr=VRQ.map((_,i)=>$('#n_vr_'+i).checked?1:0);n.fx.an=$('#n_an').value.trim();n.fx.ct=$('#n_ct').value.trim();n.fx.tx=$('#n_tx').value.trim();
+  if(!n.tl)n.tl='Fiche · '+((n.a&&artOf(n.a)?.t)||'note libre');
+  if(!Object.values(n.fx).some(v=>v&&(Array.isArray(v)?v.some(Boolean):typeof v=='object'?Object.values(v).some(Boolean):true))){toast('Fiche vide : rien à enregistrer.');return}}
+ else{n.tx=$('#n_tx').value.trim();if(!n.tl&&!n.tx){toast('Note vide : rien à enregistrer.');return}}
+ if(!S.nt.some(x=>x.id==n.id))S.nt.push(n);save();$('#dlg').close();notes()};
+ $('#dlg').showModal();
+}
+const nText=n=>[n.tl,n.tx,n.d,n.tp,n.a?'n°'+n.a+' '+(artOf(n.a)?.t||''):'',n.fx?n.fx.su:n.fx,n.fx?.ck,n.fx?.pe,n.fx?.ci,n.fx?.ct,n.fx?.an,Object.values(n.fx?.w||{})].flat().join(' ');
+function notes(){
+ $('#app').innerHTML=`<div class=bar><input id=nq placeholder="Rechercher dans les notes…" value="${esc(NQ)}" style="flex:1 1 220px"><button id=nfl>+ Note libre</button><button id=ncsv>⬇ Notes CSV</button><button id=nxl>⬇ Notes Excel</button><button class=pr id=nadd>+ Fiche de prise de notes</button></div>
+ <p class=m id=ncount></p><div id=nlist style="display:grid;gap:10px"></div>`;
+ $('#nq').oninput=e=>{NQ=e.target.value;renderNotes()};
+ $('#nfl').onclick=()=>noteForm(null);
+ $('#nadd').onclick=()=>noteForm(null,null,'fiche');
+ $('#ncsv').onclick=()=>exportNotes('csv');$('#nxl').onclick=()=>exportNotes('xlsx');
+ function renderNotes(){
+  const q2=NQ.toLowerCase();
+  const L2=[...S.nt].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id-a.id).filter(n=>!q2||nText(n).toLowerCase().includes(q2));
+  $('#nlist').innerHTML=L2.map(n=>{const a=n.a?artOf(n.a):null,FICH=n.tp=='fiche';
+   const ch=FICH?`<small class=m>${[n.fx.su&&'sujet',n.fx.ck&&'chiffres',n.fx.pe&&'interviews',n.fx.ci&&'citations',n.fx.an&&'angle'].filter(Boolean).join(' · ')||'fiche vide'}</small>`:'';
+   return`<div class=card><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>${n.tl?esc(n.tl):'(sans titre)'}</b><small class=m>${fd(n.d)}${FICH?' · fiche de notes':' · note libre'}${a?` · <button data-go=${n.a} style="padding:0;border:0;background:none;color:var(--ac);font-weight:600;text-decoration:underline;cursor:pointer">n°${a.n} · ${esc(a.t)}</button>`:''}</small>
+   <span style="margin-left:auto;display:flex;gap:6px">${FICH?`<button data-p=${n.id}>🖨 Imprimer / PDF</button>`:''}<button data-e=${n.id}>✎ Modifier</button><button data-x=${n.id}>✕ Supprimer</button></span></div>
+   ${ch?`<p style="white-space:pre-wrap;margin:6px 0 0">${n.fx.su?esc(n.fx.su)+'\n':''}${ch?ch:''}</p>`:''}
+   ${!FICH&&n.tx?`<p style="white-space:pre-wrap;margin:8px 0 0">${esc(n.tx)}</p>`:''}</div>`}).join('')||'<p class=m>Aucune note pour le moment.</p>';
+  $('#ncount').textContent=L2.length+' note(s)';
+  $('#nlist').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>printFiche(+b.dataset.p));
+  $('#nlist').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>noteForm(+b.dataset.e));
+  $('#nlist').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{F.q=S.r.find(r=>r.n==+b.dataset.go)?.t||'';F.st='';location.hash='carnet'});
+  $('#nlist').querySelectorAll('[data-x]').forEach(b=>b.onclick=function(){if(this.dataset.c){S.nt=S.nt.filter(x=>x.id!=+this.dataset.x);save();renderNotes()}else{this.dataset.c=1;this.textContent='Confirmer'}});
+ }
+ renderNotes();
+}
+
+function tarifs(){
+ const t=S.t;
+ $('#app').innerHTML=`<div class=card><div class=f><label>Supplément par photo (€)<input id=t_ph type=number value="${t.ph}"></label><label>Jour de versement dans le mois<input id=t_j type=number min=1 max=28 value="${t.j}"></label><label>Mois de décalage (1 = mois suivant, 0 = même mois)<input id=t_d type=number min=0 max=3 value="${t.d}"></label><label>Seuil de relance (jours)<input id=t_s type=number value="${S.s}"></label></div></div>
+ <h2>Tarifs par format</h2><div class=tw><table style="min-width:420px"><thead><tr><th>Format</th><th>Tarif de base (€)</th><th>Photos payées en plus</th><th></th></tr></thead><tbody>${t.f.map((f,i)=>`<tr><td><input data-i=${i} data-c=n value="${esc(f.n)}"></td><td><input type=number style="width:90px" data-i=${i} data-c=b value="${f.b}"></td><td><input type=checkbox data-i=${i} data-c=p ${f.p?'checked':''}></td><td><button data-x=${i}>✕</button></td></tr>`).join('')}</tbody></table></div><p><button id=nf>+ Ajouter un format</button></p>
+ <p class=m>Seuls les articles au statut « Paru » dont le format figure ici sont valorisés. Les calculs se mettent à jour partout.</p>`;
+ const up=()=>{t.ph=+$('#t_ph').value;t.j=+$('#t_j').value;t.d=+$('#t_d').value;S.s=+$('#t_s').value;save()};
+ ['ph','j','d','s'].forEach(k=>$('#t_'+k).onchange=up);
+ document.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const c=i.dataset.c,f=t.f[i.dataset.i];f[c]=c=='n'?i.value:c=='p'?+i.checked:+i.value;save()});
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{t.f.splice(b.dataset.x,1);save();tarifs()});
+ $('#nf').onclick=()=>{t.f.push({n:'Nouveau format',b:0,p:0});save();tarifs()};
+}
+
+function aide(){
+ $('#app').innerHTML=`<div class=card><p><b>Carnet</b> : une ligne par article. Cliquez sur une ligne pour la modifier, sur un en-tête pour trier, ou changez le statut directement dans la liste.</p><p><b>Notes</b> : deux formats. La <b>note libre</b> (texte + titre, reliée ou non à un article) et la <b>fiche de prise de notes</b> structurée (rappel du sujet, 5W : qui / quoi / où / quand / pourquoi, chiffres clés, personnes à interviewer, citations, photos à prendre, points à vérifier avant de partir, angle de l’article, contacts). Ouvrez ou créez la fiche d’un article directement depuis sa ligne dans le Carnet (colonne 📝) ou depuis sa fiche de modification, ou encore via « Notes » en choisissant l’article dans « Article lié ».</p><p><b>Exports des notes</b> : depuis l’onglet Notes, « ⬇ Notes CSV » et « ⬇ Notes Excel » exportent uniquement les notes et fiches (toutes, y compris les cases cochées et les réponses 5W). Chaque fiche peut aussi être <b>imprimée ou enregistrée en PDF</b> (bouton 🖨) sous forme de fiche de terrain mise en page. Les notes figurent aussi dans l’export complet Excel du carnet (feuille « Notes »).</p><p><b>Calculs automatiques</b> : délai envoi → parution, rémunération (tarif du format + supplément photos, seulement pour les articles « Paru »), date de versement, alerte de relance.</p><p><b>Tableau de bord</b> : indicateurs, répartition par statut (cliquable) et activité sur 12 mois.</p><h2>🔐 Sécurité</h2><div class=card><p><b>Code PIN</b> : verrouille le carnet à l'ouverture de l'appareil (à définir sur chaque appareil : PC, téléphone…). Ce code protège l'affichage, mais les données restent enregistrées dans le navigateur : gardez vos sauvegardes JSON à l'abri.</p><p><button id=apin>${S.pin?'Modifier le code':'Définir un code'}</button>${S.pin?'<button id=alk>🔐 Verrouiller maintenant</button>':''}</p></div>
+<h2>☁ Comptes et synchronisation</h2><div class=card><p>Si l'application est configurée avec un service cloud (Firebase), un écran de connexion apparaît : chaque utilisateur crée son compte et ses données le suivent sur tous ses appareils (synchronisation automatique, indicateur « ☁ enregistré » en haut à droite). Sans configuration cloud, le carnet reste local à l'appareil (stockage du navigateur).</p></div>
+<p class=m>Les modifications sont enregistrées dans ce navigateur uniquement et le stockage dépend de l’emplacement du fichier : une copie ouverte ailleurs (autre dossier, autre aperçu) repart des données d’origine. Pour transférer articles, tarifs et notes vers une autre copie ou un autre appareil, utilisez « ⬇ Sauvegarde » (fichier JSON) puis « ⬆ Restaurer », ou plus simple : « ⬇ Version autonome » génère un fichier HTML qui contient vos données actuelles intégrées, utilisable partout tel quel.</p><button id=rs>Revenir aux données d’origine</button></div>`;
+ $('#rs').onclick=function(){if(this.dataset.c){const pin=S.pin;S=JSON.parse(JSON.stringify(D));S.nt=[];S.pin=pin;save();location.hash='tableau';route()}else{this.dataset.c=1;this.textContent='Cliquer pour confirmer'}};
+ $('#apin').onclick=pinDlg;const al=$('#alk');if(al)al.onclick=()=>lockUI();
+}
+
+function route(){
+ const h=(location.hash||'#tableau').slice(1),k=TABS.some(t=>t[0]==h)?h:'tableau';
+ $('#nav').innerHTML=TABS.map(([a,l])=>`<a href="#${a}" class="${a==k?'on':''}">${l}</a>`).join('');
+ if(k=='carnet')carnet();else if(k=='notes')notes();else if(k=='tarifs')tarifs();else if(k=='aide')aide();else $('#app').innerHTML=dash();
+}
+let tt;
+const toast=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',6000)};
+addEventListener('unhandledrejection',e=>toast('Erreur : '+((e.reason&&e.reason.message)||e.reason)));
+const today=()=>new Date().toISOString().slice(0,10);
+const djb=s=>{let h=5381;for(const c of String(s))h=((h*33)>>>0)+c.charCodeAt(0)>>>0;return String(h>>>0)};
+function lockUI(){
+ if(!S.pin||document.getElementById('lko'))return;
+ const o=document.createElement('div');o.id='lko';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';
+ o.innerHTML=`<div class=card style="max-width:320px;width:100%;text-align:center"><div style="font-size:34px">🔐</div><h3 style="margin:6px 0">Carnet verrouillé</h3><p class=m style="margin:0 0 12px">Saisissez votre code PIN pour accéder au carnet.</p><input id=lki type=password inputmode=numeric maxlength=8 autocomplete=off style="width:100%;font-size:22px;letter-spacing:8px;text-align:center;padding:10px"><p class=wn id=lke style="display:none;margin:10px 0 0">Code incorrect.</p></div>`;
+ document.body.appendChild(o);
+ const i=o.querySelector('#lki');i.focus();
+ const chk=()=>{if(djb(i.value)===S.pin){o.remove()}else if(i.value.length>=4){o.querySelector('#lke').style.display='block';setTimeout(()=>{o.querySelector('#lke').style.display='none';i.value='';i.focus()},800)}};
+ i.oninput=chk;i.onkeydown=e=>{if(e.key=='Enter')chk()};
+};
+function pinDlg(){
+ const has=!!S.pin;
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">🔐 Code PIN</h3>${has?'<p class=m>Un code est déjà défini. Le carnet le demandera à chaque ouverture.</p>':'<p class=m>Le carnet demandera ce code à chaque ouverture sur cet appareil.</p>'}<div class=f>
+ ${has?'<label>Code actuel<input id=p_0 type=password inputmode=numeric maxlength=8></label>':''}
+ <label>Nouveau code (4 à 8 chiffres)<input id=p_1 type=password inputmode=numeric maxlength=8></label>
+ <label>Confirmer le nouveau code<input id=p_2 type=password inputmode=numeric maxlength=8></label></div>
+ <div class=ft>${has?'<button id=prm style="margin-right:auto">Retirer le code</button>':''}<button id=no>Annuler</button><button class=pr id=pok>${has?'Modifier':'Définir'} le code</button></div>`;
+ $('#no').onclick=()=>$('#dlg').close();
+ const cur=()=>has?djb($('#p_0').value):true;
+ if(has)$('#prm').onclick=()=>{if(djb($('#p_0').value)!==S.pin){toast('Code actuel incorrect.');return}S.pin=null;save();$('#dlg').close();route();toast('Code retiré.')};
+ $('#pok').onclick=()=>{const v1=$('#p_1').value,v2=$('#p_2').value;
+  if(has&&djb($('#p_0').value)!==S.pin){toast('Code actuel incorrect.');return}
+  if(!/^\d{4,8}$/.test(v1)){toast('Le code doit contenir 4 à 8 chiffres.');return}
+  if(v1!==v2){toast('Les deux codes ne correspondent pas.');return}
+  S.pin=djb(v1);save();$('#dlg').close();toast('Code enregistré. Le carnet sera verrouillé à la prochaine ouverture.')};
+ $('#dlg').showModal();
+};
+$('#lk').onclick=()=>{if(S.pin)lockUI();else pinDlg()};
+const dlBlob=(name,mime,data)=>{const b=new Blob(data,{type:mime}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+function tableRows(){
+ const R=rows(),n=x=>x??'';
+ return [['N°','Titre','Sujet / rubrique','Format','Date d’envoi','Date de parution','Statut','Photos envoyées','Crédit photo / légende','Lien','Notes','Date de relance','Délai (jours)','À relancer ?','Rémunération (€)','dont photos (€)','Date de versement'],
+  ...R.map(r=>{const p=price(r),d=pay(r);return[r.n,r.t,n(r.s),n(r.f),n(r.e),n(r.p),r.st,n(r.ph),n(r.cr),n(r.l),n(r.nt),n(r.rl),n(delay(r)),late(r)?'Oui':'',p?p.tot:'',p?p.ph:'',d?d.toISOString().slice(0,10):'']})];
+}
+function exportCsv(){
+ const A=tableRows(),q=csvq;
+ const csv='\uFEFF'+A.map(r=>r.map(q).join(';')).join('\r\n');
+ dlBlob('carnet-production-'+today()+'.csv','text/csv;charset=utf-8',[csv]);
+ toast('Fichier CSV téléchargé — ouvrable directement dans Excel.');
+}
+function notesRows(){
+ const n=x=>x??'';
+ return [['Date','Type','Titre','Article lié (n°)','Article lié (titre)','Sujet','QUI','QUOI','OÙ','QUAND','POURQUOI','Chiffres clés','Personnes à interviewer','Citations','Photos cochées','À vérifier restants','Contacts','Angle / structure','Note libre'],
+  ...[...S.nt].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id-a.id).map(x=>{const a=x.a?artOf(x.a):null,f=x.fx||{};
+  return[x.d,x.tp=='fiche'?'Fiche':'Note libre',n(x.tl),n(x.a),a?a.t:'',n(f.su),n((f.w||{}).qui),n((f.w||{}).quoi),n((f.w||{}).ou),n((f.w||{}).quand),n((f.w||{}).pourquoi),n(f.ck),n(f.pe),n(f.ci),(f.ph||[]).filter(Boolean).length,(f.vr||[]).filter(v=>!v).length,n(f.ct),n(f.an),x.tp=='fiche'?n(f.tx):n(x.tx)]})];
+}
+const csvq=v=>{v=String(v??'');return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const XLSX=(()=>{
+ const enc=s=>new TextEncoder().encode(s);
+ const xesc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[m]));
+ const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+ const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&0xFF]^(c>>>8);return(~c)>>>0};
+ const colName=n=>{let s='';while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=(n-1-r)/26}return s};
+ function zip(files){
+  const chunks=[],central=[];let off=0;
+  for(const f of files){
+   const nm=enc(f.name),crc=crc32(f.data),sz=f.data.length;
+   const h=new Uint8Array(30+nm.length),dv=new DataView(h.buffer);
+   dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(10,0x21,true);dv.setUint32(14,crc,true);dv.setUint32(18,sz,true);dv.setUint32(22,sz,true);dv.setUint16(26,nm.length,true);
+   h.set(nm,30);chunks.push(h,f.data);
+   const c=new Uint8Array(46+nm.length),cv=new DataView(c.buffer);
+   cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(12,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,sz,true);cv.setUint32(24,sz,true);cv.setUint16(28,nm.length,true);cv.setUint32(42,off,true);c.set(nm,46);
+   central.push(c);off+=h.length+sz;
+  }
+  let cs=0;for(const c of central)cs+=c.length;
+  const end=new Uint8Array(22),ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cs,true);ev.setUint32(16,off,true);
+  const out=new Uint8Array(off+cs+22);let p=0;
+  for(const ch of chunks){out.set(ch,p);p+=ch.length}
+  for(const c of central){out.set(c,p);p+=c.length}
+  out.set(end,p);return out;
+ }
+ function aoa_to_sheet(A){return {A:A.map(r=>Array.isArray(r)?r.map(c=>c==null?'':c):[])}}
+ function book_new(){return {sheets:[]}}
+ function book_append_sheet(wb,ws,name){ws.name=String(name||'Feuille').replace(/[\\\/\[\]\:\*\?]/g,'').slice(0,31)||'Feuille';wb.sheets.push(ws)}
+ function write(wb){
+  const files=[{name:'[Content_Types].xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+wb.sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')},
+  {name:'_rels/.rels',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+  {name:'xl/workbook.xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+wb.sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')},
+  {name:'xl/_rels/workbook.xml.rels',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wb.sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>')}];
+  wb.sheets.forEach((s,i)=>{
+   const rows=s.A.map((row,ri)=>'<row r="'+(ri+1)+'">'+row.map((c,ci)=>{const ref=colName(ci+1)+(ri+1);
+    if(c===''||c==null)return '<c r="'+ref+'"/>';
+    if(typeof c==='number'&&isFinite(c))return '<c r="'+ref+'"><v>'+c+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(c)+'</t></is></c>'}).join('')+'</row>').join('');
+   const cols=(s['!cols']||[]).map((c,ci)=>c&&c.wch?'<col min="'+(ci+1)+'" max="'+(ci+1)+'" width="'+c.wch+'" customWidth="1"/>':'').join('');
+   files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+(cols?'<cols>'+cols+'</cols>':'')+'<sheetData>'+rows+'</sheetData></worksheet>')});
+  });
+  return zip(files);
+ }
+ return {utils:{book_new:book_new,aoa_to_sheet:aoa_to_sheet,book_append_sheet:book_append_sheet},write:write};
+})();
+function loadXlsx(){return Promise.resolve()}
+function exportNotes(fmt){
+ if(!S.nt.length){toast('Aucune note à exporter.');return}
+ const A=notesRows();
+ if(fmt=='csv'){dlBlob('notes-'+today()+'.csv','text/csv;charset=utf-8',['\uFEFF'+A.map(r=>r.map(csvq).join(';')).join('\r\n')]);toast('Notes exportées en CSV ('+(A.length-1)+' note(s)).');return}
+ if(!XLSX){toast('Chargement d’Excel…');loadXlsx().then(()=>exportNotes(fmt)).catch(()=>toast('La bibliothèque Excel n’a pas pu être chargée : utilisez l’export CSV.'));return}
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'Notes');
+ try{dlBlob('notes-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Notes exportées en Excel ('+(A.length-1)+' note(s)).')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
+}
+function printFiche(id){
+ const x=S.nt.find(v=>v.id==id);if(!x||x.tp!='fiche')return;
+ const a=x.a?artOf(x.a):null,f=x.fx||{},w=f.w||{};
+ const sec=(t,c)=>`<h2>${t}</h2>${c}`;
+ const para=v=>v?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p class=v>—</p>';
+ const li=(lbl,ok)=>`<li>${ok?'☑':'☐'} ${lbl}</li>`;
+ const wt=W5.map(k=>`<tr><th style="width:30%">${W5L[k]}</th><td>${(w[k]&&esc(w[k]))||'&nbsp;'}</td></tr>`).join('');
+ const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(x.tl||'Fiche de prise de notes')}</title><style>
+  body{font:14px/1.5 system-ui,sans-serif;color:#1f2937;margin:0;padding:24px}
+  .pg{max-width:800px;margin:0 auto}
+  header{border-bottom:4px solid #c00000;padding-bottom:10px;margin-bottom:18px}
+  h1{font-size:22px;margin:0;color:#c00000}h2{font-size:15px;color:#1f4e79;border-bottom:2px solid #dbe4f0;padding-bottom:4px;margin:22px 0 8px}
+  table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #9ca3af;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#d9e2f3}ul{list-style:none;padding:0;margin:6px 0}li{margin:3px 0}
+  .m{color:#6b7280;font-size:12.5px}.v{color:#9ca3af}
+  @media print{body{padding:0}}
+ </style></head><body><div class=pg>
+ <header><h1>FICHE DE PRISE DE NOTES</h1><p class=m>${fd(x.d)}${a?` · Article n°${a.n} : ${esc(a.t)}`:''}${a&&/^https?:/.test(a.l||'')?` · ${esc(a.l)}`:''}</p></header>
+ <h2>🎯 Rappel du sujet</h2>${para(f.su)}
+ <h2>✅ Les essentiels (5W)</h2><table>${wt}</table>
+ <h2>💰 Chiffres clés</h2>${para(f.ck)}
+ <h2>🎤 Personnes à interviewer</h2>${para(f.pe)}
+ <h2>📌 Citations à recueillir</h2>${para(f.ci)}
+ <h2>📸 Photos à prendre</h2><ul>${PHQ.map((p,i)=>li(p,f.ph&&f.ph[i])).join('')}</ul>
+ <h2>⚠️ À vérifier avant de partir</h2><ul>${VRQ.map((p,i)=>li(p,f.vr&&f.vr[i])).join('')}</ul>
+ <h2>🧩 Angle / structure de l’article</h2>${para(f.an)}
+ <h2>📞 Contacts</h2>${para(f.ct)}
+ <h2>✍️ Notes libres</h2>${para(x.tp=='fiche'?f.tx:x.tx)}
+ </div><script>navigator.serviceWorker&&location.protocol!="file:"&&navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>`;
+ try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';fr.srcdoc=html;document.body.appendChild(fr);
+  fr.onload=()=>{try{fr.contentWindow.print()}catch(e){toast('Impression impossible : ouvrez le fichier téléchargé et utilisez Ctrl+P.')}setTimeout(()=>fr.remove(),2000)}}
+ catch(e){toast('Impression impossible dans cet aperçu : téléchargez le carnet et réessayez dans votre navigateur.')}
+}
+function fallback(A){
+ const t=A.map(r=>r.map(c=>String(c??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+ $('#dlg').innerHTML=`<h3 style="margin-top:0">Copier vers Excel</h3><p class=m>La bibliothèque Excel n’a pas pu être chargée. Utilisez l’export CSV, ou copiez le texte ci-dessous puis collez-le dans Excel (Ctrl+V dans la cellule A1).</p><textarea id=tx rows=10 style="width:100%;white-space:pre">${esc(t)}</textarea><div class=ft><button id=cs class=pr>⬇ Export CSV</button><button id=no>Fermer</button></div>`;
+ $('#no').onclick=()=>$('#dlg').close();$('#cs').onclick=()=>{$('#dlg').close();exportCsv()};
+ $('#dlg').showModal();$('#tx').select();
+}
+async function exportXlsx(){
+ const R=rows(),paru=R.filter(r=>r.st==='Paru'),now=new Date();
+ if(!XLSX){toast('Chargement d’Excel…');loadXlsx().then(exportXlsx).catch(()=>fallback(tableRows()));return}
+ const tot=paru.reduce((a,r)=>a+(price(r)?.tot||0),0),paid=paru.reduce((a,r)=>{const d=pay(r);return a+(d&&d<=now?price(r).tot:0)},0),dls=R.map(delay).filter(x=>x!=null);
+ const K=[['Indicateur','Valeur'],['Articles suivis',R.length],['Articles parus',paru.length],['Envoyés, en attente',R.filter(r=>r.st==='Envoyé').length],['À relancer',R.filter(late).length],['Délai moyen envoi → parution (jours)',dls.length?+(dls.reduce((a,b)=>a+b,0)/dls.length).toFixed(2):''],['Rémunération estimée (€)',tot],['Déjà versé (€)',paid],['Reste à verser (€)',tot-paid],[],['Statut','Nombre'],...ST.map(([s])=>[s,R.filter(r=>r.st===s).length])];
+ const mo={},g=k=>mo[k]||(mo[k]={e:0,p:0,v:0});
+ R.forEach(r=>{if(r.e)g(r.e.slice(0,7)).e++});paru.forEach(r=>{if(r.p)g(r.p.slice(0,7)).p++;const d=pay(r);if(d)g(mk(d)).v+=price(r).tot});
+ const B=[['Mois','Envoyés','Parus','Versements du mois (€)'],...Object.keys(mo).sort().map(k=>[k,mo[k].e,mo[k].p,mo[k].v])];
+ const T=[['Format','Tarif de base (€)','Photos payées en plus (1 = oui)'],...S.t.f.map(f=>[f.n,f.b,f.p]),[],['Supplément par photo (€)',S.t.ph],['Jour de versement',S.t.j],['Décalage (mois)',S.t.d],['Seuil de relance (jours)',S.s]];
+ const wb=XLSX.utils.book_new(),add=(a,name,w)=>{const ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name)};
+ const NB=notesRows();
+ add(tableRows(),'Carnet de production',[5,60,22,12,13,15,15,10,20,40,30,13,10,10,14,12,15]);add(K,'Synthèse',[38,12]);add(B,'Par mois',[10,10,10,22]);add(NB,'Notes',[12,12,30,8,40,40,25,25,25,25,25,30,30,30,10,10,25,30,40]);add(T,'Tarifs',[26,16,28]);
+ try{dlBlob('carnet-production-'+today()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',[XLSX.write(wb,{type:'array',bookType:'xlsx'})]);toast('Fichier Excel téléchargé.')}catch(e){toast('Export impossible : '+((e&&(e.message||e.code))||e))}
+}
+$('#xl').onclick=exportXlsx;$('#xc').onclick=exportCsv;
+function exportJson(){dlBlob('carnet-donnees-'+today()+'.json','application/json',[JSON.stringify(S,null,1)]);toast('Sauvegarde complète téléchargée (articles, tarifs, notes).')}
+function exportStandalone(){
+ const doc='<!doctype html>\n'+document.documentElement.outerHTML;
+ const re=/const D=[\s\S]*?;\s*\nconst ST=/;
+ if(!re.test(doc)){toast('Génération impossible : données de départ introuvables.');return}
+ const out=doc.replace(re,'const D='+JSON.stringify(S).replace(/<\//g,'<\\/')+';\nconst ST=');
+ dlBlob('carnet-production-autonome-'+today()+'.html','text/html',[out]);
+ toast('Version autonome téléchargée : ce fichier HTML contient vos données actuelles (articles, tarifs, notes). Ouvrez-le n’importe où, ou hébergez-le pour votre téléphone.');
+}
+$('#xj').onclick=exportJson;
+$('#xs').onclick=exportStandalone;
+$('#xr').onclick=()=>$('#xri').click();
+$('#xri').onchange=function(){
+ const f=this.files&&this.files[0];this.value='';if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{try{
+  const d=JSON.parse(rd.result);
+  if(!d||!Array.isArray(d.r)||!d.t)throw new Error('structure inattendue');
+  const old=JSON.parse(JSON.stringify(S));
+  S=d;if(!Array.isArray(S.nt))S.nt=[];save();location.hash='tableau';route();
+  toast('Données restaurées : '+S.r.length+' article(s), '+S.t.f.length+' format(s), '+S.nt.length+' note(s). (Sauvegardez avant de restaurer pour pouvoir revenir en arrière.)');
+ }catch(e){toast('Fichier invalide : '+((e&&(e.message||e))||e))}};
+ rd.onerror=()=>toast('Lecture du fichier impossible.');
+ rd.readAsText(f);
+};
+addEventListener('hashchange',route);
+function start(){if(window.__started)return;window.__started=true;route();if(S.pin)lockUI()}
+const EMAP={'EMAIL_NOT_FOUND':'Aucun compte avec cet e-mail.','INVALID_PASSWORD':'Mot de passe incorrect.','INVALID_EMAIL':'Adresse e-mail invalide.','EMAIL_EXISTS':'Un compte existe déjà avec cet e-mail.','WEAK_PASSWORD':'Mot de passe trop faible (6 caractères minimum).','TOO_MANY_ATTEMPTS_TRY_LATER':'Trop de tentatives. Réessayez plus tard.','OPERATION_NOT_ALLOWED':'Connexion par e-mail non activée dans la console Firebase (Authentication → E-mail/Mot de passe).','NETWORK_ERROR':'Connexion internet impossible.'};
+function makeCloud(cfg){
+ let tk=null;try{tk=JSON.parse(localStorage.getItem('cpauth')||'null')}catch(e){}
+ const ok=()=>tk&&tk.idToken&&Date.now()<(tk.exp||0);
+ const putTk=j=>{tk={uid:j.localId,email:j.email,idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000-60000};localStorage.setItem('cpauth',JSON.stringify(tk))};
+ const api=async(path,body)=>{const r=await fetch('https://identitytoolkit.googleapis.com/v1/'+path+'?key='+cfg.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const c=(j.error&&j.error.message)||('HTTP '+r.status);throw Object.assign(new Error(EMAP[c]||c),{code:c})}
+  return j};
+ async function refresh(){if(!tk)return false;
+  try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+cfg.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grant_type:'refresh_token',refresh_token:tk.refreshToken})});const j=await r.json();if(!j.id_token)throw 0;
+   tk={uid:j.user_id,email:j.email,idToken:j.id_token,refreshToken:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000-60000};localStorage.setItem('cpauth',JSON.stringify(tk));return true}
+  catch(e){tk=null;localStorage.removeItem('cpauth');return false}}
+ const fsUrl=()=>('https://firestore.googleapis.com/v1/projects/'+cfg.projectId+'/databases/(default)/documents/users/'+tk.uid);
+ async function fs(method,body){for(let a=0;a<2;a++){const r=await fetch(fsUrl(),{method:method,headers:{Authorization:'Bearer '+tk.idToken,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+   if(r.status==401&&(await refresh()))continue;
+   if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.status||('HTTP '+r.status)}catch(e){m='HTTP '+r.status}
+    throw Object.assign(new Error(m),{status:r.status,code:m})}
+   return r.status==200?await r.json().catch(()=>null):null}
+  throw new Error('session expirée')}
+ return {
+  signIn:(e,p)=>api('accounts:signInWithPassword',{email:e,password:p,returnSecureToken:true}).then(j=>{putTk(j);return j}),
+  signUp:(e,p)=>api('accounts:signUp',{email:e,password:p,returnSecureToken:true}).then(j=>putTk(j)),
+  reset:e=>api('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:e}),
+  out:()=>{tk=null;localStorage.removeItem('cpauth')},
+  ready:()=>ok(),
+  load:async()=>{const d=await fs('GET');const v=d&&d.fields&&d.fields.s&&d.fields.s.stringValue;return v?JSON.parse(v):null},
+  save:()=>fs('PATCH',{fields:{s:{stringValue:JSON.stringify(S)},up:{integerValue:String(Date.now())}}})
+ };
+}
+function loginUI(cloud){
+ document.getElementById('app').style.display='none';
+ document.querySelectorAll('header button,header nav,#cst').forEach(x=>x.style.display='none');
+ const o=document.createElement('div');o.id='lgn';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:98;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
+ o.innerHTML=`<div class=card style="max-width:380px;width:100%"><div style="text-align:center;font-size:34px">📰</div><h3 style="margin:6px 0 2px;text-align:center">Carnet de production</h3><p class=m style="margin:0 0 14px;text-align:center">Connectez-vous : vos données vous suivront sur tous vos appareils.</p>
+ <div class=f><label class=w>Adresse e-mail<input id=le type=email autocomplete=email placeholder="prenom.nom@exemple.fr"></label>
+ <label class=w>Mot de passe (6 caractères min.)<input id=lp type=password autocomplete=current-password></label></div>
+ <p id=ler class=wn style="display:none"></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class=pr id=lin style="flex:2">Se connecter</button><button id=lcr style="flex:2">Créer un compte</button></div>
+ <p class=m style="text-align:center;margin:12px 0 0"><button id=lfp style="border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;padding:0;font-size:13px">Mot de passe oublié ?</button></p></div>`;
+ document.body.appendChild(o);
+ const err=m=>{const e=o.querySelector('#ler');e.textContent=m;e.style.display='block'};
+ const em=()=>o.querySelector('#le').value.trim(),pw=()=>o.querySelector('#lp').value;
+ const after=async()=>{o.remove();document.getElementById('app').style.display='';document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});
+  try{const d=await cloud.load();
+   if(d){S=d;if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
+   else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}
+  }catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
+  window.__uid=true;start()};
+ o.querySelector('#lin').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
+  cloud.signIn(em(),pw()).then(after).catch(e=>err(e.message))};
+ o.querySelector('#lcr').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
+  cloud.signUp(em(),pw()).then(()=>{toast('Compte créé.');return after()}).catch(e=>err(e.message))};
+ o.querySelector('#lfp').onclick=()=>{if(!em()){err('Saisissez d’abord votre adresse e-mail.');return}
+  cloud.reset(em()).then(()=>err('E-mail de réinitialisation envoyé à '+em()+' — regardez votre boîte (et spams).')).catch(e=>err(e.message))};
+ o.querySelector('#lp').onkeydown=e=>{if(e.key=='Enter')o.querySelector('#lin').click()};
+ o.querySelector('#le').focus();
+}
+$('#so').onclick=()=>{if(MODE=='cloud'&&CLOUD){CLOUD.out();location.reload()}};
+addEventListener('online',()=>{if(MODE=='cloud'&&window.__uid)save()});
+async function boot(){
+ let cfg=null;
+ try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
+ if(!cfg||!cfg.apiKey||String(cfg.apiKey).indexOf('A_COMPL')>=0){start();return}
+ MODE='cloud';CLOUD=makeCloud(cfg);
+ if(CLOUD.ready()){window.__uid=true;$('#so').style.display='';
+  try{const d=await CLOUD.load();
+   if(d){S=d;if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}
+  }catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
+  start();
+ } else loginUI(CLOUD);
+}
+boot();
+</script></body></html>
