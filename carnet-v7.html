@@ -437,16 +437,28 @@ function makeCloud(cfg){
   save:()=>fs('PATCH',{fields:{s:{stringValue:JSON.stringify(S)},up:{integerValue:String(Date.now())}}})
  };
 }
+window.__lact=async k=>{const o=document;const err=m=>{const e=o.getElementById('ler');e.textContent=m;e.style.display='block'};const dbg=m=>{const d=o.getElementById('ldbg');if(d)d.textContent='[info] '+m};
+ try{dbg('clic reçu : '+(k=='in'?'connexion':k=='cr'?'création de compte':'mode sans compte'));
+  if(k=='loc'){o.getElementById('lgn').remove();o.getElementById('app').style.display='';document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});MODE='local';window.__uid=true;try{toast('Mode sans compte : vos données restent sur cet appareil.')}catch(e){}start();return}
+  const em=o.getElementById('le').value.trim(),pw=o.getElementById('lp').value;
+  if(!em||pw.length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
+  dbg('envoi de la requête vers Google…');
+  (k=='in'?CLOUD.signIn(em,pw):CLOUD.signUp(em,pw)).then(async()=>{dbg('réponse Google reçue, ouverture…');if(k=='cr')try{toast('Compte créé.')}catch(e){}
+   o.getElementById('lgn').remove();o.getElementById('app').style.display='';document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});
+   try{const d=await CLOUD.load();if(d){S=d;if(!Array.isArray(S.nt))S.nt=[];try{localStorage.setItem('cpa1',JSON.stringify(S))}catch(e){}}else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}}catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
+   window.__uid=true;start()}).catch(e=>{dbg('échec : '+(e.message||e));err(e.message||(''+e))})}
+ catch(ex){err('Erreur interne : '+(ex.message||ex));dbg('erreur : '+(ex.message||ex))}};
 function loginUI(cloud){
  document.getElementById('app').style.display='none';
  document.querySelectorAll('header button,header nav,#cst').forEach(x=>x.style.display='none');
  const o=document.createElement('div');o.id='lgn';o.style.cssText='position:fixed;inset:0;background:var(--bg);z-index:98;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
  o.innerHTML=`<div class=card style="max-width:380px;width:100%"><div style="text-align:center;font-size:34px">📰</div><h3 style="margin:6px 0 2px;text-align:center">Carnet de production</h3><p class=m style="margin:0 0 14px;text-align:center">Connectez-vous : vos données vous suivront sur tous vos appareils.</p>
  <div class=f><label class=w>Adresse e-mail<input id=le type=email autocomplete=email placeholder="prenom.nom@exemple.fr"></label>
- <label class=w>Mot de passe (6 caractères min.)<input id=lp type=password autocomplete=current-password></label></div>
+ <label class=w>Mot de passe (6 caractères min.)<input id=lp type=password autocomplete=current-password onkeydown="if(event.key=='Enter')__lact('in')"></label></div>
  <p id=ler class=wn style="display:none"></p>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class=pr id=lin style="flex:2">Se connecter</button><button id=lcr style="flex:2">Créer un compte</button></div>
- <p class=m style="text-align:center;margin:10px 0 0"><button id=lloc style="border:1px solid var(--ac);background:none;color:var(--ac);cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px">Continuer sans compte (sur cet appareil)</button></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class=pr id=lin style="flex:2" onclick="__lact('in')">Se connecter</button><button id=lcr style="flex:2" onclick="__lact('cr')">Créer un compte</button></div>
+ <p class=m style="text-align:center;margin:10px 0 0"><button id=lloc style="border:1px solid var(--ac);background:none;color:var(--ac);cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px" onclick="__lact('loc')">Continuer sans compte (sur cet appareil)</button></p>
+ <div id=ldbg class=m style="font-size:11px;color:#999;text-align:center;margin-top:10px">[info] version 8 prête</div>
  <p class=m style="text-align:center;margin:12px 0 0"><button id=lfp style="border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;padding:0;font-size:13px">Mot de passe oublié ?</button></p></div>`;
  document.body.appendChild(o);
  const err=m=>{const e=o.querySelector('#ler');e.textContent=m;e.style.display='block'};
@@ -457,14 +469,6 @@ function loginUI(cloud){
    else{S=JSON.parse(JSON.stringify(D));S.r=[];S.nt=[];if(S.pin)delete S.pin;save()}
   }catch(e){toast('Chargement des données impossible ('+(e.code||e.message)+')')}
   window.__uid=true;start()};
- o.querySelector('#lin').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
-  cloud.signIn(em(),pw()).then(after).catch(e=>err(e.message))};
- o.querySelector('#lcr').onclick=()=>{if(!em()||pw().length<6){err('E-mail valide et mot de passe de 6 caractères minimum requis.');return}
-  cloud.signUp(em(),pw()).then(()=>{toast('Compte créé.');return after()}).catch(e=>err(e.message))};
- o.querySelector('#lfp').onclick=()=>{if(!em()){err('Saisissez d’abord votre adresse e-mail.');return}
-  cloud.reset(em()).then(()=>err('E-mail de réinitialisation envoyé à '+em()+' — regardez votre boîte (et spams).')).catch(e=>err(e.message))};
- o.querySelector('#lp').onkeydown=e=>{if(e.key=='Enter')o.querySelector('#lin').click()}; 
- o.querySelector('#lloc').onclick=()=>{o.remove();document.getElementById('app').style.display='';document.querySelectorAll('header button,header nav,#cst').forEach(x=>{if(x.id!='so')x.style.display=''});MODE='local';window.__uid=true;try{toast('Mode sans compte : données stockées sur cet appareil.')}catch(e){}start()};
  o.querySelector('#le').focus();
 }
 $('#so').onclick=()=>{if(MODE=='cloud'&&CLOUD){CLOUD.out();location.reload()}};
