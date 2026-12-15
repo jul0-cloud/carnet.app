@@ -1,1 +1,0 @@
-carnet-cl v6 - version autonome (Excel intégré + comptes cloud sans SDK) - 2026-12-14T09:06:13.077Z
